@@ -56,7 +56,7 @@ function backdoor_tmle_a(; a, data::DataFrame, graph::ADMG, treatment, outcome,
     H = (A .== a0) ./ p_a
     if is_binary(Y)
         ε    = scalar_logistic_fluctuation(Y, safe_logit(mu_a), H; weights=sw)
-        mu_t = expit(safe_logit(mu_a) .+ ε .* H)
+        mu_t = expit(safe_logit(mu_a) .+ ε ./ p_a)
     else
         ε    = weighted_mean_residual(Y, mu_a, sw .* H)
         mu_t = mu_a .+ ε

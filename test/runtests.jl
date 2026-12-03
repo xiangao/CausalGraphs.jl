@@ -260,3 +260,14 @@ end
     @test length(result.results.estimates) == 1
     @test isfinite(result.results.se[1])
 end
+
+using CausalGraphs, DataFrames, Statistics, StatsModels
+@testset "Binary targeting under intervention" begin
+    x=repeat([0.,1.],inner=100)
+    a=vcat(ones(20),zeros(80),ones(80),zeros(20))
+    df=DataFrame(W=x,A=a,Y=x)
+    g=make_graph(vertices=[:W,:A,:Y],di_edges=[(:W,:A),(:W,:Y),(:A,:Y)])
+    r=CausalGraphs.backdoor_tmle_a(a=1,data=df,graph=g,treatment=:A,outcome=:Y,formula_Y=@formula(Y~A))
+    @test r.TMLE.estimated_psi ≈ 0.5 atol=1e-7
+    @test all(w -> maximum(r.TMLE.mu_Y_a[x.==w]) ≈ minimum(r.TMLE.mu_Y_a[x.==w]), (0.,1.))
+end
