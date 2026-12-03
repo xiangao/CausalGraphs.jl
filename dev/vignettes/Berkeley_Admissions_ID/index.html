@@ -8,44 +8,43 @@ graph = make_graph(
     bi_edges = [(:female, :admitted)],
 )
 
-draw_graph(graph; direction=&quot;LR&quot;)</code></pre><svg width="275pt" height="67pt"
- viewBox="0.00 0.00 275.00 67.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+draw_graph(graph; direction=&quot;LR&quot;)</code></pre><svg width="273pt" height="67pt"
+ viewBox="0.00 0.00 273.00 67.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 63)">
-<title>%3</title>
-<polygon fill="white" stroke="transparent" points="-4,4 -4,-63 271,-63 271,4 -4,4"/>
+<polygon fill="white" stroke="none" points="-4,4 -4,-63 268.75,-63 268.75,4 -4,4"/>
 <!-- female -->
 <g id="node1" class="node">
 <title>female</title>
-<text text-anchor="middle" x="32.5" y="-14.3" font-family="Times,serif" font-size="14.00">female</text>
+<text xml:space="preserve" text-anchor="middle" x="32" y="-13.32" font-family="Times,serif" font-size="14.00">female</text>
 </g>
 <!-- dept -->
 <g id="node2" class="node">
 <title>dept</title>
-<text text-anchor="middle" x="125.5" y="-37.3" font-family="Times,serif" font-size="14.00">dept</text>
+<text xml:space="preserve" text-anchor="middle" x="124.12" y="-36.33" font-family="Times,serif" font-size="14.00">dept</text>
 </g>
 <!-- female&#45;&gt;dept -->
 <g id="edge1" class="edge">
 <title>female&#45;&gt;dept</title>
-<path fill="none" stroke="blue" d="M65.07,-25.98C73.39,-28.08 82.4,-30.36 90.83,-32.49"/>
-<polygon fill="blue" stroke="blue" points="90.18,-35.94 100.73,-34.99 91.9,-29.15 90.18,-35.94"/>
+<path fill="none" stroke="blue" d="M63.76,-25.85C71.97,-27.94 80.88,-30.22 89.24,-32.35"/>
+<polygon fill="blue" stroke="blue" points="88.16,-35.69 98.71,-34.77 89.89,-28.91 88.16,-35.69"/>
 </g>
 <!-- admitted -->
 <g id="node3" class="node">
 <title>admitted</title>
-<text text-anchor="middle" x="226.5" y="-14.3" font-family="Times,serif" font-size="14.00">admitted</text>
+<text xml:space="preserve" text-anchor="middle" x="224.5" y="-13.32" font-family="Times,serif" font-size="14.00">admitted</text>
 </g>
 <!-- female&#45;&gt;admitted -->
 <g id="edge3" class="edge">
 <title>female&#45;&gt;admitted</title>
-<path fill="none" stroke="red" d="M75.22,-15.14C83.74,-14.67 92.66,-14.25 101,-14 122.77,-13.36 128.23,-13.42 150,-14 158.3,-14.22 167.11,-14.58 175.67,-14.99"/>
-<polygon fill="red" stroke="red" points="74.85,-11.66 65.08,-15.74 75.26,-18.64 74.85,-11.66"/>
-<polygon fill="red" stroke="red" points="175.77,-18.5 185.94,-15.51 176.13,-11.5 175.77,-18.5"/>
+<path fill="none" stroke="red" d="M75.04,-15.11C83.31,-14.64 91.93,-14.24 100,-14 121.43,-13.36 126.81,-13.43 148.25,-14 156.25,-14.21 164.72,-14.55 172.99,-14.95"/>
+<polygon fill="red" stroke="red" points="74.95,-11.6 65.18,-15.69 75.37,-18.59 74.95,-11.6"/>
+<polygon fill="red" stroke="red" points="172.78,-18.44 182.95,-15.45 173.14,-11.45 172.78,-18.44"/>
 </g>
 <!-- dept&#45;&gt;admitted -->
 <g id="edge2" class="edge">
 <title>dept&#45;&gt;admitted</title>
-<path fill="none" stroke="blue" d="M150.21,-35.49C157.94,-33.69 166.84,-31.63 175.74,-29.56"/>
-<polygon fill="blue" stroke="blue" points="176.79,-32.91 185.74,-27.24 175.21,-26.09 176.79,-32.91"/>
+<path fill="none" stroke="blue" d="M148.19,-35.61C155.78,-33.83 164.53,-31.79 173.33,-29.73"/>
+<polygon fill="blue" stroke="blue" points="173.99,-33.17 182.93,-27.48 172.4,-26.35 173.99,-33.17"/>
 </g>
 </g>
 </svg><p><code>identify()</code> routes this graph to the specialized front-door estimator class, but the same graph is also identified by the general Pearl-Shpitser ID algorithm:</p><pre><code class="language-julia hljs">route = identify(graph, :female, :admitted)
@@ -103,50 +102,49 @@ r = x -&gt; round(x, sigdigits=4)
     bi_edges = [(:female, :admitted)],
 )
 
-identify(sensitivity_graph, :female, :admitted)</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">(strategy = :not_identified, treatment = :female, outcome = :admitted, hedge = (S = [:admitted], F = [:female, :admitted], treatment = [:female], outcome = [:admitted]))</code></pre><pre><code class="language-julia hljs">draw_graph(sensitivity_graph; direction=&quot;LR&quot;)</code></pre><svg width="275pt" height="99pt"
- viewBox="0.00 0.00 275.00 99.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+identify(sensitivity_graph, :female, :admitted)</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">(strategy = :not_identified, treatment = :female, outcome = :admitted, hedge = (S = [:admitted], F = [:female, :admitted], treatment = [:female], outcome = [:admitted]))</code></pre><pre><code class="language-julia hljs">draw_graph(sensitivity_graph; direction=&quot;LR&quot;)</code></pre><svg width="273pt" height="99pt"
+ viewBox="0.00 0.00 273.00 99.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 95)">
-<title>%3</title>
-<polygon fill="white" stroke="transparent" points="-4,4 -4,-95 271,-95 271,4 -4,4"/>
+<polygon fill="white" stroke="none" points="-4,4 -4,-95 268.75,-95 268.75,4 -4,4"/>
 <!-- female -->
 <g id="node1" class="node">
 <title>female</title>
-<text text-anchor="middle" x="32.5" y="-14.3" font-family="Times,serif" font-size="14.00">female</text>
+<text xml:space="preserve" text-anchor="middle" x="32" y="-13.32" font-family="Times,serif" font-size="14.00">female</text>
 </g>
 <!-- dept -->
 <g id="node2" class="node">
 <title>dept</title>
-<text text-anchor="middle" x="125.5" y="-69.3" font-family="Times,serif" font-size="14.00">dept</text>
+<text xml:space="preserve" text-anchor="middle" x="124.12" y="-68.33" font-family="Times,serif" font-size="14.00">dept</text>
 </g>
 <!-- female&#45;&gt;dept -->
 <g id="edge1" class="edge">
 <title>female&#45;&gt;dept</title>
-<path fill="none" stroke="blue" d="M63.3,-36.01C72.57,-41.61 82.83,-47.81 92.26,-53.51"/>
-<polygon fill="blue" stroke="blue" points="90.62,-56.61 100.98,-58.79 94.24,-50.62 90.62,-56.61"/>
+<path fill="none" stroke="blue" d="M62.01,-35.71C71.08,-41.24 81.15,-47.38 90.45,-53.06"/>
+<polygon fill="blue" stroke="blue" points="88.51,-55.98 98.87,-58.2 92.16,-50 88.51,-55.98"/>
 </g>
 <!-- admitted -->
 <g id="node3" class="node">
 <title>admitted</title>
-<text text-anchor="middle" x="226.5" y="-14.3" font-family="Times,serif" font-size="14.00">admitted</text>
+<text xml:space="preserve" text-anchor="middle" x="224.5" y="-13.32" font-family="Times,serif" font-size="14.00">admitted</text>
 </g>
 <!-- female&#45;&gt;admitted -->
 <g id="edge3" class="edge">
 <title>female&#45;&gt;admitted</title>
-<path fill="none" stroke="blue" d="M65.2,-12.83C95.26,-11.05 140.87,-10.77 175.76,-12"/>
-<polygon fill="blue" stroke="blue" points="175.62,-15.5 185.75,-12.41 175.9,-8.5 175.62,-15.5"/>
+<path fill="none" stroke="blue" d="M63.61,-12.89C93.09,-11.08 138.22,-10.77 173.02,-11.96"/>
+<polygon fill="blue" stroke="blue" points="172.74,-15.45 182.88,-12.36 173.03,-8.46 172.74,-15.45"/>
 </g>
 <!-- female&#45;&gt;admitted -->
 <g id="edge4" class="edge">
 <title>female&#45;&gt;admitted</title>
-<path fill="none" stroke="red" d="M75.38,-23.69C104.86,-24.99 144.43,-25.09 175.55,-24.01"/>
-<polygon fill="red" stroke="red" points="75.37,-20.18 65.2,-23.17 75.01,-27.17 75.37,-20.18"/>
-<polygon fill="red" stroke="red" points="175.9,-27.49 185.75,-23.59 175.62,-20.5 175.9,-27.49"/>
+<path fill="none" stroke="red" d="M75.02,-23.71C103.95,-24.98 142.52,-25.09 173.1,-24.04"/>
+<polygon fill="red" stroke="red" points="75.29,-20.22 65.12,-23.19 74.92,-27.21 75.29,-20.22"/>
+<polygon fill="red" stroke="red" points="173.03,-27.54 182.88,-23.64 172.74,-20.55 173.03,-27.54"/>
 </g>
 <!-- dept&#45;&gt;admitted -->
 <g id="edge2" class="edge">
 <title>dept&#45;&gt;admitted</title>
-<path fill="none" stroke="blue" d="M150.21,-59.83C160.32,-54.21 172.43,-47.49 183.94,-41.09"/>
-<polygon fill="blue" stroke="blue" points="185.96,-43.97 193,-36.06 182.56,-37.85 185.96,-43.97"/>
+<path fill="none" stroke="blue" d="M148.19,-60.1C158.2,-54.51 170.25,-47.77 181.75,-41.34"/>
+<polygon fill="blue" stroke="blue" points="183.3,-44.48 190.32,-36.55 179.89,-38.37 183.3,-44.48"/>
 </g>
 </g>
-</svg><p>The point is the workflow: draw the graph, run <code>ID_algorithm()</code>, estimate only when the graph identifies the effect, and then check how the conclusion changes under a plausible alternative graph.</p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../ADMG_ID_Algorithm/">« General ADMG ID Algorithm</a><a class="docs-footer-nextpage" href="../Estimation_Backdoor_Frontdoor/">Estimation: Backdoor and Front-Door »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.17.0 on <span class="colophon-date" title="Wednesday 1 July 2026 18:48">Wednesday 1 July 2026</span>. Using Julia version 1.12.6.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+</svg><p>The point is the workflow: draw the graph, run <code>ID_algorithm()</code>, estimate only when the graph identifies the effect, and then check how the conclusion changes under a plausible alternative graph.</p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../ADMG_ID_Algorithm/">« General ADMG ID Algorithm</a><a class="docs-footer-nextpage" href="../Estimation_Backdoor_Frontdoor/">Estimation: Backdoor and Front-Door »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.17.0 on <span class="colophon-date" title="Thursday 3 December 2026 16:44">Thursday 3 December 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>

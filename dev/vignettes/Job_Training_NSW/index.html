@@ -6,26 +6,25 @@ experimental_graph = make_graph(
     di_edges = [(:treat, :re78)],
 )
 
-identify(experimental_graph, :treat, :re78).strategy</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">:a_fixable</code></pre><pre><code class="language-julia hljs">draw_graph(experimental_graph; direction=&quot;LR&quot;)</code></pre><svg width="146pt" height="44pt"
- viewBox="0.00 0.00 146.00 44.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+identify(experimental_graph, :treat, :re78).strategy</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">:a_fixable</code></pre><pre><code class="language-julia hljs">draw_graph(experimental_graph; direction=&quot;LR&quot;)</code></pre><svg width="144pt" height="44pt"
+ viewBox="0.00 0.00 144.00 44.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 40)">
-<title>%3</title>
-<polygon fill="white" stroke="transparent" points="-4,4 -4,-40 142,-40 142,4 -4,4"/>
+<polygon fill="white" stroke="none" points="-4,4 -4,-40 140.25,-40 140.25,4 -4,4"/>
 <!-- treat -->
 <g id="node1" class="node">
 <title>treat</title>
-<text text-anchor="middle" x="26" y="-14.3" font-family="Times,serif" font-size="14.00">treat</text>
+<text xml:space="preserve" text-anchor="middle" x="25.62" y="-13.32" font-family="Times,serif" font-size="14.00">treat</text>
 </g>
 <!-- re78 -->
 <g id="node2" class="node">
 <title>re78</title>
-<text text-anchor="middle" x="113" y="-14.3" font-family="Times,serif" font-size="14.00">re78</text>
+<text xml:space="preserve" text-anchor="middle" x="111.75" y="-13.32" font-family="Times,serif" font-size="14.00">re78</text>
 </g>
 <!-- treat&#45;&gt;re78 -->
 <g id="edge1" class="edge">
 <title>treat&#45;&gt;re78</title>
-<path fill="none" stroke="blue" d="M52.04,-18C60.05,-18 69.06,-18 77.61,-18"/>
-<polygon fill="blue" stroke="blue" points="77.72,-21.5 87.72,-18 77.72,-14.5 77.72,-21.5"/>
+<path fill="none" stroke="blue" d="M50.96,-18C58.74,-18 67.52,-18 75.9,-18"/>
+<polygon fill="blue" stroke="blue" points="75.83,-21.5 85.83,-18 75.83,-14.5 75.83,-21.5"/>
 </g>
 </g>
 </svg><pre><code class="language-julia hljs">markov_pillow(experimental_graph, :treat; treatment=:treat)</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">Symbol[]</code></pre><p>No baseline adjustment is required under this graph.</p><h2 id="Observational-Selection-Graph"><a class="docs-heading-anchor" href="#Observational-Selection-Graph">Observational Selection Graph</a><a id="Observational-Selection-Graph-1"></a><a class="docs-heading-anchor-permalink" href="#Observational-Selection-Graph" title="Permalink"></a></h2><p>For an observational analysis, the graph allows measured baseline variables to affect both program participation and later earnings:</p><pre><code class="language-text hljs">X -&gt; A -&gt; Y
@@ -37,40 +36,39 @@ X -----&gt; Y</code></pre><pre><code class="language-julia hljs">conceptual_grap
 draw_graph(conceptual_graph; direction=&quot;LR&quot;)</code></pre><svg width="188pt" height="67pt"
  viewBox="0.00 0.00 188.00 67.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 63)">
-<title>%3</title>
-<polygon fill="white" stroke="transparent" points="-4,4 -4,-63 184,-63 184,4 -4,4"/>
+<polygon fill="white" stroke="none" points="-4,4 -4,-63 184,-63 184,4 -4,4"/>
 <!-- X -->
 <g id="node1" class="node">
 <title>X</title>
-<text text-anchor="middle" x="18" y="-14.3" font-family="Times,serif" font-size="14.00">X</text>
+<text xml:space="preserve" text-anchor="middle" x="18" y="-13.32" font-family="Times,serif" font-size="14.00">X</text>
 </g>
 <!-- A -->
 <g id="node2" class="node">
 <title>A</title>
-<text text-anchor="middle" x="90" y="-37.3" font-family="Times,serif" font-size="14.00">A</text>
+<text xml:space="preserve" text-anchor="middle" x="90" y="-36.33" font-family="Times,serif" font-size="14.00">A</text>
 </g>
 <!-- X&#45;&gt;A -->
 <g id="edge1" class="edge">
 <title>X&#45;&gt;A</title>
-<path fill="none" stroke="blue" d="M36.3,-23.69C44.1,-26.25 53.49,-29.33 62.17,-32.18"/>
-<polygon fill="blue" stroke="blue" points="61.3,-35.58 71.9,-35.38 63.49,-28.93 61.3,-35.58"/>
+<path fill="none" stroke="blue" d="M35.95,-23.57C43.6,-26.08 52.84,-29.12 61.44,-31.95"/>
+<polygon fill="blue" stroke="blue" points="60.18,-35.21 70.77,-35.01 62.37,-28.56 60.18,-35.21"/>
 </g>
 <!-- Y -->
 <g id="node3" class="node">
 <title>Y</title>
-<text text-anchor="middle" x="162" y="-14.3" font-family="Times,serif" font-size="14.00">Y</text>
+<text xml:space="preserve" text-anchor="middle" x="162" y="-13.32" font-family="Times,serif" font-size="14.00">Y</text>
 </g>
 <!-- X&#45;&gt;Y -->
 <g id="edge2" class="edge">
 <title>X&#45;&gt;Y</title>
-<path fill="none" stroke="blue" d="M36.17,-16.38C46.53,-15.48 60.01,-14.45 72,-14 87.99,-13.4 92.01,-13.4 108,-14 116.33,-14.31 125.39,-14.91 133.62,-15.54"/>
-<polygon fill="blue" stroke="blue" points="133.58,-19.05 143.83,-16.38 134.15,-12.07 133.58,-19.05"/>
+<path fill="none" stroke="blue" d="M35.69,-16.42C46.12,-15.51 59.83,-14.46 72,-14 87.99,-13.4 92.01,-13.4 108,-14 116.08,-14.3 124.84,-14.87 132.87,-15.48"/>
+<polygon fill="blue" stroke="blue" points="132.55,-18.97 142.8,-16.29 133.12,-11.99 132.55,-18.97"/>
 </g>
 <!-- A&#45;&gt;Y -->
 <g id="edge3" class="edge">
 <title>A&#45;&gt;Y</title>
-<path fill="none" stroke="blue" d="M108.3,-35.31C116.1,-32.75 125.49,-29.67 134.17,-26.82"/>
-<polygon fill="blue" stroke="blue" points="135.49,-30.07 143.9,-23.62 133.3,-23.42 135.49,-30.07"/>
+<path fill="none" stroke="blue" d="M107.95,-35.43C115.6,-32.92 124.84,-29.88 133.44,-27.05"/>
+<polygon fill="blue" stroke="blue" points="134.37,-30.44 142.77,-23.99 132.18,-23.79 134.37,-30.44"/>
 </g>
 </g>
 </svg><pre><code class="language-julia hljs">vertices = [
@@ -86,162 +84,161 @@ edges = vcat(
 )
 
 observational_graph = make_graph(vertices=vertices, di_edges=edges)
-identify(observational_graph, :treat, :re78).strategy</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">:a_fixable</code></pre><pre><code class="language-julia hljs">draw_graph(observational_graph; direction=&quot;LR&quot;)</code></pre><svg width="265pt" height="422pt"
- viewBox="0.00 0.00 265.00 422.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+identify(observational_graph, :treat, :re78).strategy</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">:a_fixable</code></pre><pre><code class="language-julia hljs">draw_graph(observational_graph; direction=&quot;LR&quot;)</code></pre><svg width="263pt" height="422pt"
+ viewBox="0.00 0.00 263.00 422.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 418)">
-<title>%3</title>
-<polygon fill="white" stroke="transparent" points="-4,4 -4,-418 261,-418 261,4 -4,4"/>
+<polygon fill="white" stroke="none" points="-4,4 -4,-418 259,-418 259,4 -4,4"/>
 <!-- age -->
 <g id="node1" class="node">
 <title>age</title>
-<text text-anchor="middle" x="41.5" y="-392.3" font-family="Times,serif" font-size="14.00">age</text>
+<text xml:space="preserve" text-anchor="middle" x="41.38" y="-391.32" font-family="Times,serif" font-size="14.00">age</text>
 </g>
 <!-- treat -->
 <g id="node9" class="node">
 <title>treat</title>
-<text text-anchor="middle" x="145" y="-203.3" font-family="Times,serif" font-size="14.00">treat</text>
+<text xml:space="preserve" text-anchor="middle" x="144.38" y="-202.32" font-family="Times,serif" font-size="14.00">treat</text>
 </g>
 <!-- age&#45;&gt;treat -->
 <g id="edge1" class="edge">
 <title>age&#45;&gt;treat</title>
-<path fill="none" stroke="blue" d="M62.6,-386.02C69.82,-381.63 77.53,-375.88 83,-369 115.11,-328.59 131.59,-269.5 138.96,-234.97"/>
-<polygon fill="blue" stroke="blue" points="142.41,-235.59 140.96,-225.09 135.55,-234.19 142.41,-235.59"/>
+<path fill="none" stroke="blue" d="M62,-386.27C69.33,-381.84 77.2,-376.01 82.75,-369 114.43,-328.99 130.77,-270.7 138.17,-236.04"/>
+<polygon fill="blue" stroke="blue" points="141.59,-236.81 140.13,-226.32 134.72,-235.43 141.59,-236.81"/>
 </g>
 <!-- re78 -->
 <g id="node10" class="node">
 <title>re78</title>
-<text text-anchor="middle" x="232" y="-203.3" font-family="Times,serif" font-size="14.00">re78</text>
+<text xml:space="preserve" text-anchor="middle" x="230.5" y="-202.32" font-family="Times,serif" font-size="14.00">re78</text>
 </g>
 <!-- age&#45;&gt;re78 -->
 <g id="edge9" class="edge">
 <title>age&#45;&gt;re78</title>
-<path fill="none" stroke="blue" d="M62.7,-384.89C89.77,-369.27 138.21,-338.7 171,-303 190.05,-282.26 206.58,-254.65 217.43,-234.37"/>
-<polygon fill="blue" stroke="blue" points="220.62,-235.83 222.15,-225.34 214.42,-232.59 220.62,-235.83"/>
+<path fill="none" stroke="blue" d="M62.04,-385.5C88.91,-370.42 137.46,-340.51 170,-305 189.35,-283.88 205.75,-255.54 216.4,-234.76"/>
+<polygon fill="blue" stroke="blue" points="219.43,-236.54 220.75,-226.02 213.16,-233.41 219.43,-236.54"/>
 </g>
 <!-- educ -->
 <g id="node2" class="node">
 <title>educ</title>
-<text text-anchor="middle" x="41.5" y="-338.3" font-family="Times,serif" font-size="14.00">educ</text>
+<text xml:space="preserve" text-anchor="middle" x="41.38" y="-337.32" font-family="Times,serif" font-size="14.00">educ</text>
 </g>
 <!-- educ&#45;&gt;treat -->
 <g id="edge2" class="edge">
 <title>educ&#45;&gt;treat</title>
-<path fill="none" stroke="blue" d="M66.66,-328.57C72.43,-324.67 78.28,-320.08 83,-315 105.18,-291.12 122.46,-257.72 132.88,-234.4"/>
-<polygon fill="blue" stroke="blue" points="136.15,-235.66 136.92,-225.09 129.73,-232.87 136.15,-235.66"/>
+<path fill="none" stroke="blue" d="M66.05,-328.86C71.94,-324.89 77.94,-320.2 82.75,-315 104.58,-291.4 121.59,-258.52 131.97,-235.26"/>
+<polygon fill="blue" stroke="blue" points="135.18,-236.65 135.92,-226.08 128.75,-233.88 135.18,-236.65"/>
 </g>
 <!-- educ&#45;&gt;re78 -->
 <g id="edge10" class="edge">
 <title>educ&#45;&gt;re78</title>
-<path fill="none" stroke="blue" d="M66.69,-332C93.67,-320.2 137.87,-298.87 171,-273 185.86,-261.4 200.15,-245.91 211.06,-232.85"/>
-<polygon fill="blue" stroke="blue" points="213.78,-235.05 217.39,-225.09 208.36,-230.63 213.78,-235.05"/>
+<path fill="none" stroke="blue" d="M66.03,-332.72C92.87,-321.5 137.18,-300.88 170,-275 185.01,-263.16 199.22,-247.18 209.98,-233.69"/>
+<polygon fill="blue" stroke="blue" points="212.56,-236.07 215.92,-226.02 207.03,-231.78 212.56,-236.07"/>
 </g>
 <!-- black -->
 <g id="node3" class="node">
 <title>black</title>
-<text text-anchor="middle" x="41.5" y="-284.3" font-family="Times,serif" font-size="14.00">black</text>
+<text xml:space="preserve" text-anchor="middle" x="41.38" y="-283.32" font-family="Times,serif" font-size="14.00">black</text>
 </g>
 <!-- black&#45;&gt;treat -->
 <g id="edge3" class="edge">
 <title>black&#45;&gt;treat</title>
-<path fill="none" stroke="blue" d="M68.58,-271.38C73.46,-268.06 78.45,-264.51 83,-261 94.61,-252.06 106.81,-241.51 117.23,-232.12"/>
-<polygon fill="blue" stroke="blue" points="119.77,-234.54 124.8,-225.21 115.05,-229.37 119.77,-234.54"/>
+<path fill="none" stroke="blue" d="M67.95,-271.67C72.95,-268.27 78.08,-264.61 82.75,-261 94.04,-252.26 105.9,-241.98 116.09,-232.75"/>
+<polygon fill="blue" stroke="blue" points="118.45,-235.33 123.46,-225.99 113.72,-230.17 118.45,-235.33"/>
 </g>
 <!-- black&#45;&gt;re78 -->
 <g id="edge11" class="edge">
 <title>black&#45;&gt;re78</title>
-<path fill="none" stroke="blue" d="M68.55,-282.98C95.2,-277.24 137.35,-266.45 171,-250 181.49,-244.87 192.11,-237.95 201.45,-231.16"/>
-<polygon fill="blue" stroke="blue" points="203.73,-233.82 209.61,-225.01 199.52,-228.23 203.73,-233.82"/>
+<path fill="none" stroke="blue" d="M67.81,-283.4C94.29,-277.99 136.5,-267.57 170,-251 180.43,-245.84 190.92,-238.83 200.13,-231.92"/>
+<polygon fill="blue" stroke="blue" points="202.28,-234.68 208.01,-225.76 197.98,-229.16 202.28,-234.68"/>
 </g>
 <!-- hisp -->
 <g id="node4" class="node">
 <title>hisp</title>
-<text text-anchor="middle" x="41.5" y="-230.3" font-family="Times,serif" font-size="14.00">hisp</text>
+<text xml:space="preserve" text-anchor="middle" x="41.38" y="-229.32" font-family="Times,serif" font-size="14.00">hisp</text>
 </g>
 <!-- hisp&#45;&gt;treat -->
 <g id="edge4" class="edge">
 <title>hisp&#45;&gt;treat</title>
-<path fill="none" stroke="blue" d="M65.03,-228.01C77.93,-224.57 94.41,-220.19 108.97,-216.32"/>
-<polygon fill="blue" stroke="blue" points="109.92,-219.69 118.68,-213.73 108.12,-212.92 109.92,-219.69"/>
+<path fill="none" stroke="blue" d="M64.29,-228.14C77.14,-224.71 93.68,-220.29 108.3,-216.38"/>
+<polygon fill="blue" stroke="blue" points="108.81,-219.86 117.56,-213.9 107,-213.1 108.81,-219.86"/>
 </g>
 <!-- hisp&#45;&gt;re78 -->
 <g id="edge12" class="edge">
 <title>hisp&#45;&gt;re78</title>
-<path fill="none" stroke="blue" d="M65.09,-236.83C90.99,-239.44 134.57,-241.82 171,-234 180.01,-232.07 189.29,-228.67 197.79,-224.93"/>
-<polygon fill="blue" stroke="blue" points="199.42,-228.03 206.99,-220.61 196.45,-221.69 199.42,-228.03"/>
+<path fill="none" stroke="blue" d="M64.35,-236.79C90.02,-239.41 133.62,-241.87 170,-234 178.71,-232.12 187.68,-228.85 195.93,-225.22"/>
+<polygon fill="blue" stroke="blue" points="197.36,-228.41 204.9,-220.97 194.37,-222.08 197.36,-228.41"/>
 </g>
 <!-- marr -->
 <g id="node5" class="node">
 <title>marr</title>
-<text text-anchor="middle" x="41.5" y="-176.3" font-family="Times,serif" font-size="14.00">marr</text>
+<text xml:space="preserve" text-anchor="middle" x="41.38" y="-175.32" font-family="Times,serif" font-size="14.00">marr</text>
 </g>
 <!-- marr&#45;&gt;treat -->
 <g id="edge5" class="edge">
 <title>marr&#45;&gt;treat</title>
-<path fill="none" stroke="blue" d="M67.59,-186.67C80.03,-189.98 95.27,-194.04 108.85,-197.65"/>
-<polygon fill="blue" stroke="blue" points="108.28,-201.12 118.85,-200.31 110.08,-194.36 108.28,-201.12"/>
+<path fill="none" stroke="blue" d="M66.82,-186.54C79.14,-189.83 94.3,-193.88 107.87,-197.51"/>
+<polygon fill="blue" stroke="blue" points="106.77,-200.84 117.34,-200.04 108.58,-194.08 106.77,-200.84"/>
 </g>
 <!-- marr&#45;&gt;re78 -->
 <g id="edge13" class="edge">
 <title>marr&#45;&gt;re78</title>
-<path fill="none" stroke="blue" d="M67.95,-176.89C94.11,-174.41 135.88,-172.46 171,-180 180.01,-181.93 189.29,-185.33 197.79,-189.07"/>
-<polygon fill="blue" stroke="blue" points="196.45,-192.31 206.99,-193.39 199.42,-185.97 196.45,-192.31"/>
+<path fill="none" stroke="blue" d="M66.69,-176.98C92.61,-174.45 134.7,-172.37 170,-180 178.71,-181.88 187.68,-185.15 195.93,-188.78"/>
+<polygon fill="blue" stroke="blue" points="194.37,-191.92 204.9,-193.03 197.36,-185.59 194.37,-191.92"/>
 </g>
 <!-- nodegree -->
 <g id="node6" class="node">
 <title>nodegree</title>
-<text text-anchor="middle" x="41.5" y="-122.3" font-family="Times,serif" font-size="14.00">nodegree</text>
+<text xml:space="preserve" text-anchor="middle" x="41.38" y="-121.33" font-family="Times,serif" font-size="14.00">nodegree</text>
 </g>
 <!-- nodegree&#45;&gt;treat -->
 <g id="edge6" class="edge">
 <title>nodegree&#45;&gt;treat</title>
-<path fill="none" stroke="blue" d="M70.74,-144.1C74.91,-146.99 79.12,-150.01 83,-153 94.61,-161.94 106.81,-172.49 117.23,-181.88"/>
-<polygon fill="blue" stroke="blue" points="115.05,-184.63 124.8,-188.79 119.77,-179.46 115.05,-184.63"/>
+<path fill="none" stroke="blue" d="M70.1,-143.8C74.4,-146.78 78.75,-149.9 82.75,-153 94.04,-161.74 105.9,-172.02 116.09,-181.25"/>
+<polygon fill="blue" stroke="blue" points="113.72,-183.83 123.46,-188.01 118.45,-178.67 113.72,-183.83"/>
 </g>
 <!-- nodegree&#45;&gt;re78 -->
 <g id="edge14" class="edge">
 <title>nodegree&#45;&gt;re78</title>
-<path fill="none" stroke="blue" d="M83.06,-137.35C108.81,-145.17 142.53,-156.56 171,-170 180.12,-174.31 189.58,-179.67 198.22,-184.97"/>
-<polygon fill="blue" stroke="blue" points="196.55,-188.06 206.88,-190.42 200.28,-182.13 196.55,-188.06"/>
+<path fill="none" stroke="blue" d="M82.6,-137.84C108.15,-145.93 141.64,-157.6 170,-171 178.87,-175.19 188.09,-180.35 196.56,-185.43"/>
+<polygon fill="blue" stroke="blue" points="194.45,-188.24 204.8,-190.51 198.13,-182.28 194.45,-188.24"/>
 </g>
 <!-- re74 -->
 <g id="node7" class="node">
 <title>re74</title>
-<text text-anchor="middle" x="41.5" y="-68.3" font-family="Times,serif" font-size="14.00">re74</text>
+<text xml:space="preserve" text-anchor="middle" x="41.38" y="-67.33" font-family="Times,serif" font-size="14.00">re74</text>
 </g>
 <!-- re74&#45;&gt;treat -->
 <g id="edge7" class="edge">
 <title>re74&#45;&gt;treat</title>
-<path fill="none" stroke="blue" d="M66.66,-85.43C72.43,-89.33 78.28,-93.92 83,-99 105.18,-122.88 122.46,-156.28 132.88,-179.6"/>
-<polygon fill="blue" stroke="blue" points="129.73,-181.13 136.92,-188.91 136.15,-178.34 129.73,-181.13"/>
+<path fill="none" stroke="blue" d="M65.63,-84.86C71.65,-88.88 77.83,-93.68 82.75,-99 104.58,-122.6 121.59,-155.48 131.97,-178.74"/>
+<polygon fill="blue" stroke="blue" points="128.75,-180.12 135.92,-187.92 135.18,-177.35 128.75,-180.12"/>
 </g>
 <!-- re74&#45;&gt;re78 -->
 <g id="edge15" class="edge">
 <title>re74&#45;&gt;re78</title>
-<path fill="none" stroke="blue" d="M66.98,-83.29C93.83,-96.24 137.54,-119.07 171,-145 184.79,-155.69 198.46,-169.48 209.25,-181.35"/>
-<polygon fill="blue" stroke="blue" points="206.64,-183.68 215.9,-188.82 211.86,-179.02 206.64,-183.68"/>
+<path fill="none" stroke="blue" d="M65.64,-83.34C92.12,-96.78 136.11,-120.67 170,-147 183.02,-157.11 196.07,-169.91 206.62,-181.08"/>
+<polygon fill="blue" stroke="blue" points="203.77,-183.16 213.13,-188.13 208.91,-178.4 203.77,-183.16"/>
 </g>
 <!-- re75 -->
 <g id="node8" class="node">
 <title>re75</title>
-<text text-anchor="middle" x="41.5" y="-14.3" font-family="Times,serif" font-size="14.00">re75</text>
+<text xml:space="preserve" text-anchor="middle" x="41.38" y="-13.32" font-family="Times,serif" font-size="14.00">re75</text>
 </g>
 <!-- re75&#45;&gt;treat -->
 <g id="edge8" class="edge">
 <title>re75&#45;&gt;treat</title>
-<path fill="none" stroke="blue" d="M66.8,-30.66C72.71,-34.63 78.58,-39.44 83,-45 115.11,-85.41 131.59,-144.5 138.96,-179.03"/>
-<polygon fill="blue" stroke="blue" points="135.55,-179.81 140.96,-188.91 142.41,-178.41 135.55,-179.81"/>
+<path fill="none" stroke="blue" d="M65.77,-30.11C71.93,-34.17 78.14,-39.18 82.75,-45 114.43,-85.01 130.77,-143.3 138.17,-177.96"/>
+<polygon fill="blue" stroke="blue" points="134.72,-178.57 140.13,-187.68 141.59,-177.19 134.72,-178.57"/>
 </g>
 <!-- re75&#45;&gt;re78 -->
 <g id="edge16" class="edge">
 <title>re75&#45;&gt;re78</title>
-<path fill="none" stroke="blue" d="M66.61,-30.48C94.32,-45.71 139.97,-73.6 171,-107 191.2,-128.74 207.93,-158.36 218.55,-179.71"/>
-<polygon fill="blue" stroke="blue" points="215.48,-181.41 222.99,-188.89 221.79,-178.36 215.48,-181.41"/>
+<path fill="none" stroke="blue" d="M65.81,-30.64C93.26,-46.3 138.93,-75.09 170,-109 189.35,-130.12 205.75,-158.46 216.4,-179.24"/>
+<polygon fill="blue" stroke="blue" points="213.16,-180.59 220.75,-187.98 219.43,-177.46 213.16,-180.59"/>
 </g>
 <!-- treat&#45;&gt;re78 -->
 <g id="edge17" class="edge">
 <title>treat&#45;&gt;re78</title>
-<path fill="none" stroke="blue" d="M171.04,-207C179.05,-207 188.06,-207 196.61,-207"/>
-<polygon fill="blue" stroke="blue" points="196.72,-210.5 206.72,-207 196.72,-203.5 196.72,-210.5"/>
+<path fill="none" stroke="blue" d="M169.71,-207C177.49,-207 186.27,-207 194.65,-207"/>
+<polygon fill="blue" stroke="blue" points="194.58,-210.5 204.58,-207 194.58,-203.5 194.58,-210.5"/>
 </g>
 </g>
 </svg><pre><code class="language-julia hljs">markov_pillow(observational_graph, :treat; treatment=:treat)</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">8-element Vector{Symbol}:
@@ -260,169 +257,168 @@ A &lt;-&gt; Y</code></pre><pre><code class="language-julia hljs">selection_graph
     bi_edges = [(:treat, :re78)],
 )
 
-identify(selection_graph, :treat, :re78).strategy</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">:not_identified</code></pre><pre><code class="language-julia hljs">draw_graph(selection_graph; direction=&quot;LR&quot;)</code></pre><svg width="265pt" height="422pt"
- viewBox="0.00 0.00 265.00 422.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+identify(selection_graph, :treat, :re78).strategy</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">:not_identified</code></pre><pre><code class="language-julia hljs">draw_graph(selection_graph; direction=&quot;LR&quot;)</code></pre><svg width="263pt" height="422pt"
+ viewBox="0.00 0.00 263.00 422.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 418)">
-<title>%3</title>
-<polygon fill="white" stroke="transparent" points="-4,4 -4,-418 261,-418 261,4 -4,4"/>
+<polygon fill="white" stroke="none" points="-4,4 -4,-418 259,-418 259,4 -4,4"/>
 <!-- age -->
 <g id="node1" class="node">
 <title>age</title>
-<text text-anchor="middle" x="41.5" y="-392.3" font-family="Times,serif" font-size="14.00">age</text>
+<text xml:space="preserve" text-anchor="middle" x="41.38" y="-391.32" font-family="Times,serif" font-size="14.00">age</text>
 </g>
 <!-- treat -->
 <g id="node9" class="node">
 <title>treat</title>
-<text text-anchor="middle" x="145" y="-203.3" font-family="Times,serif" font-size="14.00">treat</text>
+<text xml:space="preserve" text-anchor="middle" x="144.38" y="-202.32" font-family="Times,serif" font-size="14.00">treat</text>
 </g>
 <!-- age&#45;&gt;treat -->
 <g id="edge1" class="edge">
 <title>age&#45;&gt;treat</title>
-<path fill="none" stroke="blue" d="M62.6,-386.02C69.82,-381.63 77.53,-375.88 83,-369 115.11,-328.59 131.59,-269.5 138.96,-234.97"/>
-<polygon fill="blue" stroke="blue" points="142.41,-235.59 140.96,-225.09 135.55,-234.19 142.41,-235.59"/>
+<path fill="none" stroke="blue" d="M62,-386.27C69.33,-381.84 77.2,-376.01 82.75,-369 114.43,-328.99 130.77,-270.7 138.17,-236.04"/>
+<polygon fill="blue" stroke="blue" points="141.59,-236.81 140.13,-226.32 134.72,-235.43 141.59,-236.81"/>
 </g>
 <!-- re78 -->
 <g id="node10" class="node">
 <title>re78</title>
-<text text-anchor="middle" x="232" y="-203.3" font-family="Times,serif" font-size="14.00">re78</text>
+<text xml:space="preserve" text-anchor="middle" x="230.5" y="-202.32" font-family="Times,serif" font-size="14.00">re78</text>
 </g>
 <!-- age&#45;&gt;re78 -->
 <g id="edge9" class="edge">
 <title>age&#45;&gt;re78</title>
-<path fill="none" stroke="blue" d="M62.7,-384.89C89.77,-369.27 138.21,-338.7 171,-303 190.05,-282.26 206.58,-254.65 217.43,-234.37"/>
-<polygon fill="blue" stroke="blue" points="220.62,-235.83 222.15,-225.34 214.42,-232.59 220.62,-235.83"/>
+<path fill="none" stroke="blue" d="M62.04,-385.5C88.91,-370.42 137.46,-340.51 170,-305 189.35,-283.88 205.75,-255.54 216.4,-234.76"/>
+<polygon fill="blue" stroke="blue" points="219.43,-236.54 220.75,-226.02 213.16,-233.41 219.43,-236.54"/>
 </g>
 <!-- educ -->
 <g id="node2" class="node">
 <title>educ</title>
-<text text-anchor="middle" x="41.5" y="-338.3" font-family="Times,serif" font-size="14.00">educ</text>
+<text xml:space="preserve" text-anchor="middle" x="41.38" y="-337.32" font-family="Times,serif" font-size="14.00">educ</text>
 </g>
 <!-- educ&#45;&gt;treat -->
 <g id="edge2" class="edge">
 <title>educ&#45;&gt;treat</title>
-<path fill="none" stroke="blue" d="M66.66,-328.57C72.43,-324.67 78.28,-320.08 83,-315 105.18,-291.12 122.46,-257.72 132.88,-234.4"/>
-<polygon fill="blue" stroke="blue" points="136.15,-235.66 136.92,-225.09 129.73,-232.87 136.15,-235.66"/>
+<path fill="none" stroke="blue" d="M66.05,-328.86C71.94,-324.89 77.94,-320.2 82.75,-315 104.58,-291.4 121.59,-258.52 131.97,-235.26"/>
+<polygon fill="blue" stroke="blue" points="135.18,-236.65 135.92,-226.08 128.75,-233.88 135.18,-236.65"/>
 </g>
 <!-- educ&#45;&gt;re78 -->
 <g id="edge10" class="edge">
 <title>educ&#45;&gt;re78</title>
-<path fill="none" stroke="blue" d="M66.69,-332C93.67,-320.2 137.87,-298.87 171,-273 185.86,-261.4 200.15,-245.91 211.06,-232.85"/>
-<polygon fill="blue" stroke="blue" points="213.78,-235.05 217.39,-225.09 208.36,-230.63 213.78,-235.05"/>
+<path fill="none" stroke="blue" d="M66.03,-332.72C92.87,-321.5 137.18,-300.88 170,-275 185.01,-263.16 199.22,-247.18 209.98,-233.69"/>
+<polygon fill="blue" stroke="blue" points="212.56,-236.07 215.92,-226.02 207.03,-231.78 212.56,-236.07"/>
 </g>
 <!-- black -->
 <g id="node3" class="node">
 <title>black</title>
-<text text-anchor="middle" x="41.5" y="-284.3" font-family="Times,serif" font-size="14.00">black</text>
+<text xml:space="preserve" text-anchor="middle" x="41.38" y="-283.32" font-family="Times,serif" font-size="14.00">black</text>
 </g>
 <!-- black&#45;&gt;treat -->
 <g id="edge3" class="edge">
 <title>black&#45;&gt;treat</title>
-<path fill="none" stroke="blue" d="M68.58,-271.38C73.46,-268.06 78.45,-264.51 83,-261 94.61,-252.06 106.81,-241.51 117.23,-232.12"/>
-<polygon fill="blue" stroke="blue" points="119.77,-234.54 124.8,-225.21 115.05,-229.37 119.77,-234.54"/>
+<path fill="none" stroke="blue" d="M67.95,-271.67C72.95,-268.27 78.08,-264.61 82.75,-261 94.04,-252.26 105.9,-241.98 116.09,-232.75"/>
+<polygon fill="blue" stroke="blue" points="118.45,-235.33 123.46,-225.99 113.72,-230.17 118.45,-235.33"/>
 </g>
 <!-- black&#45;&gt;re78 -->
 <g id="edge11" class="edge">
 <title>black&#45;&gt;re78</title>
-<path fill="none" stroke="blue" d="M68.55,-282.98C95.2,-277.24 137.35,-266.45 171,-250 181.49,-244.87 192.11,-237.95 201.45,-231.16"/>
-<polygon fill="blue" stroke="blue" points="203.73,-233.82 209.61,-225.01 199.52,-228.23 203.73,-233.82"/>
+<path fill="none" stroke="blue" d="M67.81,-283.4C94.29,-277.99 136.5,-267.57 170,-251 180.43,-245.84 190.92,-238.83 200.13,-231.92"/>
+<polygon fill="blue" stroke="blue" points="202.28,-234.68 208.01,-225.76 197.98,-229.16 202.28,-234.68"/>
 </g>
 <!-- hisp -->
 <g id="node4" class="node">
 <title>hisp</title>
-<text text-anchor="middle" x="41.5" y="-230.3" font-family="Times,serif" font-size="14.00">hisp</text>
+<text xml:space="preserve" text-anchor="middle" x="41.38" y="-229.32" font-family="Times,serif" font-size="14.00">hisp</text>
 </g>
 <!-- hisp&#45;&gt;treat -->
 <g id="edge4" class="edge">
 <title>hisp&#45;&gt;treat</title>
-<path fill="none" stroke="blue" d="M65.03,-228.01C77.93,-224.57 94.41,-220.19 108.97,-216.32"/>
-<polygon fill="blue" stroke="blue" points="109.92,-219.69 118.68,-213.73 108.12,-212.92 109.92,-219.69"/>
+<path fill="none" stroke="blue" d="M64.29,-228.14C77.14,-224.71 93.68,-220.29 108.3,-216.38"/>
+<polygon fill="blue" stroke="blue" points="108.81,-219.86 117.56,-213.9 107,-213.1 108.81,-219.86"/>
 </g>
 <!-- hisp&#45;&gt;re78 -->
 <g id="edge12" class="edge">
 <title>hisp&#45;&gt;re78</title>
-<path fill="none" stroke="blue" d="M65.09,-236.83C90.99,-239.44 134.57,-241.82 171,-234 180.01,-232.07 189.29,-228.67 197.79,-224.93"/>
-<polygon fill="blue" stroke="blue" points="199.42,-228.03 206.99,-220.61 196.45,-221.69 199.42,-228.03"/>
+<path fill="none" stroke="blue" d="M64.35,-236.79C90.02,-239.41 133.62,-241.87 170,-234 178.71,-232.12 187.68,-228.85 195.93,-225.22"/>
+<polygon fill="blue" stroke="blue" points="197.36,-228.41 204.9,-220.97 194.37,-222.08 197.36,-228.41"/>
 </g>
 <!-- marr -->
 <g id="node5" class="node">
 <title>marr</title>
-<text text-anchor="middle" x="41.5" y="-176.3" font-family="Times,serif" font-size="14.00">marr</text>
+<text xml:space="preserve" text-anchor="middle" x="41.38" y="-175.32" font-family="Times,serif" font-size="14.00">marr</text>
 </g>
 <!-- marr&#45;&gt;treat -->
 <g id="edge5" class="edge">
 <title>marr&#45;&gt;treat</title>
-<path fill="none" stroke="blue" d="M67.59,-186.67C80.03,-189.98 95.27,-194.04 108.85,-197.65"/>
-<polygon fill="blue" stroke="blue" points="108.28,-201.12 118.85,-200.31 110.08,-194.36 108.28,-201.12"/>
+<path fill="none" stroke="blue" d="M66.82,-186.54C79.14,-189.83 94.3,-193.88 107.87,-197.51"/>
+<polygon fill="blue" stroke="blue" points="106.77,-200.84 117.34,-200.04 108.58,-194.08 106.77,-200.84"/>
 </g>
 <!-- marr&#45;&gt;re78 -->
 <g id="edge13" class="edge">
 <title>marr&#45;&gt;re78</title>
-<path fill="none" stroke="blue" d="M67.95,-176.89C94.11,-174.41 135.88,-172.46 171,-180 180.01,-181.93 189.29,-185.33 197.79,-189.07"/>
-<polygon fill="blue" stroke="blue" points="196.45,-192.31 206.99,-193.39 199.42,-185.97 196.45,-192.31"/>
+<path fill="none" stroke="blue" d="M66.69,-176.98C92.61,-174.45 134.7,-172.37 170,-180 178.71,-181.88 187.68,-185.15 195.93,-188.78"/>
+<polygon fill="blue" stroke="blue" points="194.37,-191.92 204.9,-193.03 197.36,-185.59 194.37,-191.92"/>
 </g>
 <!-- nodegree -->
 <g id="node6" class="node">
 <title>nodegree</title>
-<text text-anchor="middle" x="41.5" y="-122.3" font-family="Times,serif" font-size="14.00">nodegree</text>
+<text xml:space="preserve" text-anchor="middle" x="41.38" y="-121.33" font-family="Times,serif" font-size="14.00">nodegree</text>
 </g>
 <!-- nodegree&#45;&gt;treat -->
 <g id="edge6" class="edge">
 <title>nodegree&#45;&gt;treat</title>
-<path fill="none" stroke="blue" d="M70.74,-144.1C74.91,-146.99 79.12,-150.01 83,-153 94.61,-161.94 106.81,-172.49 117.23,-181.88"/>
-<polygon fill="blue" stroke="blue" points="115.05,-184.63 124.8,-188.79 119.77,-179.46 115.05,-184.63"/>
+<path fill="none" stroke="blue" d="M70.1,-143.8C74.4,-146.78 78.75,-149.9 82.75,-153 94.04,-161.74 105.9,-172.02 116.09,-181.25"/>
+<polygon fill="blue" stroke="blue" points="113.72,-183.83 123.46,-188.01 118.45,-178.67 113.72,-183.83"/>
 </g>
 <!-- nodegree&#45;&gt;re78 -->
 <g id="edge14" class="edge">
 <title>nodegree&#45;&gt;re78</title>
-<path fill="none" stroke="blue" d="M83.06,-137.35C108.81,-145.17 142.53,-156.56 171,-170 180.12,-174.31 189.58,-179.67 198.22,-184.97"/>
-<polygon fill="blue" stroke="blue" points="196.55,-188.06 206.88,-190.42 200.28,-182.13 196.55,-188.06"/>
+<path fill="none" stroke="blue" d="M82.6,-137.84C108.15,-145.93 141.64,-157.6 170,-171 178.87,-175.19 188.09,-180.35 196.56,-185.43"/>
+<polygon fill="blue" stroke="blue" points="194.45,-188.24 204.8,-190.51 198.13,-182.28 194.45,-188.24"/>
 </g>
 <!-- re74 -->
 <g id="node7" class="node">
 <title>re74</title>
-<text text-anchor="middle" x="41.5" y="-68.3" font-family="Times,serif" font-size="14.00">re74</text>
+<text xml:space="preserve" text-anchor="middle" x="41.38" y="-67.33" font-family="Times,serif" font-size="14.00">re74</text>
 </g>
 <!-- re74&#45;&gt;treat -->
 <g id="edge7" class="edge">
 <title>re74&#45;&gt;treat</title>
-<path fill="none" stroke="blue" d="M66.66,-85.43C72.43,-89.33 78.28,-93.92 83,-99 105.18,-122.88 122.46,-156.28 132.88,-179.6"/>
-<polygon fill="blue" stroke="blue" points="129.73,-181.13 136.92,-188.91 136.15,-178.34 129.73,-181.13"/>
+<path fill="none" stroke="blue" d="M65.63,-84.86C71.65,-88.88 77.83,-93.68 82.75,-99 104.58,-122.6 121.59,-155.48 131.97,-178.74"/>
+<polygon fill="blue" stroke="blue" points="128.75,-180.12 135.92,-187.92 135.18,-177.35 128.75,-180.12"/>
 </g>
 <!-- re74&#45;&gt;re78 -->
 <g id="edge15" class="edge">
 <title>re74&#45;&gt;re78</title>
-<path fill="none" stroke="blue" d="M66.98,-83.29C93.83,-96.24 137.54,-119.07 171,-145 184.79,-155.69 198.46,-169.48 209.25,-181.35"/>
-<polygon fill="blue" stroke="blue" points="206.64,-183.68 215.9,-188.82 211.86,-179.02 206.64,-183.68"/>
+<path fill="none" stroke="blue" d="M65.64,-83.34C92.12,-96.78 136.11,-120.67 170,-147 183.02,-157.11 196.07,-169.91 206.62,-181.08"/>
+<polygon fill="blue" stroke="blue" points="203.77,-183.16 213.13,-188.13 208.91,-178.4 203.77,-183.16"/>
 </g>
 <!-- re75 -->
 <g id="node8" class="node">
 <title>re75</title>
-<text text-anchor="middle" x="41.5" y="-14.3" font-family="Times,serif" font-size="14.00">re75</text>
+<text xml:space="preserve" text-anchor="middle" x="41.38" y="-13.32" font-family="Times,serif" font-size="14.00">re75</text>
 </g>
 <!-- re75&#45;&gt;treat -->
 <g id="edge8" class="edge">
 <title>re75&#45;&gt;treat</title>
-<path fill="none" stroke="blue" d="M66.8,-30.66C72.71,-34.63 78.58,-39.44 83,-45 115.11,-85.41 131.59,-144.5 138.96,-179.03"/>
-<polygon fill="blue" stroke="blue" points="135.55,-179.81 140.96,-188.91 142.41,-178.41 135.55,-179.81"/>
+<path fill="none" stroke="blue" d="M65.77,-30.11C71.93,-34.17 78.14,-39.18 82.75,-45 114.43,-85.01 130.77,-143.3 138.17,-177.96"/>
+<polygon fill="blue" stroke="blue" points="134.72,-178.57 140.13,-187.68 141.59,-177.19 134.72,-178.57"/>
 </g>
 <!-- re75&#45;&gt;re78 -->
 <g id="edge16" class="edge">
 <title>re75&#45;&gt;re78</title>
-<path fill="none" stroke="blue" d="M66.61,-30.48C94.32,-45.71 139.97,-73.6 171,-107 191.2,-128.74 207.93,-158.36 218.55,-179.71"/>
-<polygon fill="blue" stroke="blue" points="215.48,-181.41 222.99,-188.89 221.79,-178.36 215.48,-181.41"/>
+<path fill="none" stroke="blue" d="M65.81,-30.64C93.26,-46.3 138.93,-75.09 170,-109 189.35,-130.12 205.75,-158.46 216.4,-179.24"/>
+<polygon fill="blue" stroke="blue" points="213.16,-180.59 220.75,-187.98 219.43,-177.46 213.16,-180.59"/>
 </g>
 <!-- treat&#45;&gt;re78 -->
 <g id="edge17" class="edge">
 <title>treat&#45;&gt;re78</title>
-<path fill="none" stroke="blue" d="M171.04,-200.78C179.05,-200.27 188.06,-200.12 196.61,-200.36"/>
-<polygon fill="blue" stroke="blue" points="196.57,-203.86 206.72,-200.83 196.9,-196.87 196.57,-203.86"/>
+<path fill="none" stroke="blue" d="M169.71,-200.81C177.49,-200.29 186.27,-200.13 194.65,-200.34"/>
+<polygon fill="blue" stroke="blue" points="194.43,-203.83 204.58,-200.81 194.76,-196.84 194.43,-203.83"/>
 </g>
 <!-- treat&#45;&gt;re78 -->
 <g id="edge18" class="edge">
 <title>treat&#45;&gt;re78</title>
-<path fill="none" stroke="red" d="M181.21,-213.66C186.3,-213.79 191.54,-213.78 196.62,-213.64"/>
-<polygon fill="red" stroke="red" points="181.19,-210.16 171.04,-213.22 180.88,-217.15 181.19,-210.16"/>
-<polygon fill="red" stroke="red" points="196.9,-217.13 206.72,-213.17 196.57,-210.14 196.9,-217.13"/>
+<path fill="none" stroke="red" d="M180.94,-213.68C185.59,-213.78 190.34,-213.77 194.97,-213.65"/>
+<polygon fill="red" stroke="red" points="181.36,-210.19 171.22,-213.25 181.06,-217.19 181.36,-210.19"/>
+<polygon fill="red" stroke="red" points="194.76,-217.17 204.58,-213.19 194.42,-210.18 194.76,-217.17"/>
 </g>
 </g>
 </svg><p>With that additional assumption, <code>CausalGraphs.jl</code> reports the effect as not identified by the implemented criteria.</p><h2 id="Estimation"><a class="docs-heading-anchor" href="#Estimation">Estimation</a><a id="Estimation-1"></a><a class="docs-heading-anchor-permalink" href="#Estimation" title="Permalink"></a></h2><p>The NSW data can be loaded directly from RDatasets. The estimate under the experimental graph uses only <code>treat</code> and <code>re78</code>, while the observational graph also adjusts for the baseline covariates through the Markov pillow of <code>treat</code>.</p><pre><code class="language-julia hljs">using DataFrames, DelimitedFiles, Downloads, Statistics
@@ -473,4 +469,4 @@ r = x -&gt; round(x, sigdigits=4)
  upper_ci = r(observational_res[:TMLE].upper_ci),
  Onestep_ACE = r(observational_res[:Onestep].ACE),
  Gcomp_ACE = r(observational_res[:Gcomp].ACE),
- IPW_ACE = r(observational_res[:IPW].ACE))</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">(TMLE_ACE = 1638.0, lower_ci = 321.8, upper_ci = 2953.0, Onestep_ACE = 1638.0, Gcomp_ACE = 1676.0, IPW_ACE = 1613.0)</code></pre><p>The key point is not the small numerical difference in this sample. It is that each estimate is tied to a different graph. Under the unmeasured-selection graph above, the effect is not identified, so <code>estimate_causal</code> should not be run.</p><h2 id="Takeaway"><a class="docs-heading-anchor" href="#Takeaway">Takeaway</a><a id="Takeaway-1"></a><a class="docs-heading-anchor-permalink" href="#Takeaway" title="Permalink"></a></h2><p>The NSW example is useful because it makes the identifying assumptions visible:</p><ul><li>randomized assignment implies no adjustment;</li><li>measured selection implies adjustment for baseline covariates;</li><li>unmeasured selection makes the effect non-identified in this ADMG.</li></ul></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../Smoking_Cessation_NHEFS/">« Smoking Cessation NHEFS</a><a class="docs-footer-nextpage" href="../Job_Search_Mediation_JOBS/">Job Search Mediation JOBS II »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.17.0 on <span class="colophon-date" title="Wednesday 1 July 2026 18:48">Wednesday 1 July 2026</span>. Using Julia version 1.12.6.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+ IPW_ACE = r(observational_res[:IPW].ACE))</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">(TMLE_ACE = 1638.0, lower_ci = 321.8, upper_ci = 2953.0, Onestep_ACE = 1638.0, Gcomp_ACE = 1676.0, IPW_ACE = 1613.0)</code></pre><p>The key point is not the small numerical difference in this sample. It is that each estimate is tied to a different graph. Under the unmeasured-selection graph above, the effect is not identified, so <code>estimate_causal</code> should not be run.</p><h2 id="Takeaway"><a class="docs-heading-anchor" href="#Takeaway">Takeaway</a><a id="Takeaway-1"></a><a class="docs-heading-anchor-permalink" href="#Takeaway" title="Permalink"></a></h2><p>The NSW example is useful because it makes the identifying assumptions visible:</p><ul><li>randomized assignment implies no adjustment;</li><li>measured selection implies adjustment for baseline covariates;</li><li>unmeasured selection makes the effect non-identified in this ADMG.</li></ul></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../Smoking_Cessation_NHEFS/">« Smoking Cessation NHEFS</a><a class="docs-footer-nextpage" href="../Job_Search_Mediation_JOBS/">Job Search Mediation JOBS II »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.17.0 on <span class="colophon-date" title="Thursday 3 December 2026 16:44">Thursday 3 December 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>

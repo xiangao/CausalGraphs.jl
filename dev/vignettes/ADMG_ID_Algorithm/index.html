@@ -10,41 +10,40 @@ g_fd = make_graph(
 draw_graph(g_fd; direction=&quot;LR&quot;)</code></pre><svg width="188pt" height="67pt"
  viewBox="0.00 0.00 188.00 67.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 63)">
-<title>%3</title>
-<polygon fill="white" stroke="transparent" points="-4,4 -4,-63 184,-63 184,4 -4,4"/>
+<polygon fill="white" stroke="none" points="-4,4 -4,-63 184,-63 184,4 -4,4"/>
 <!-- A -->
 <g id="node1" class="node">
 <title>A</title>
-<text text-anchor="middle" x="18" y="-14.3" font-family="Times,serif" font-size="14.00">A</text>
+<text xml:space="preserve" text-anchor="middle" x="18" y="-13.32" font-family="Times,serif" font-size="14.00">A</text>
 </g>
 <!-- M -->
 <g id="node2" class="node">
 <title>M</title>
-<text text-anchor="middle" x="90" y="-37.3" font-family="Times,serif" font-size="14.00">M</text>
+<text xml:space="preserve" text-anchor="middle" x="90" y="-36.33" font-family="Times,serif" font-size="14.00">M</text>
 </g>
 <!-- A&#45;&gt;M -->
 <g id="edge1" class="edge">
 <title>A&#45;&gt;M</title>
-<path fill="none" stroke="blue" d="M36.3,-23.69C44.1,-26.25 53.49,-29.33 62.17,-32.18"/>
-<polygon fill="blue" stroke="blue" points="61.3,-35.58 71.9,-35.38 63.49,-28.93 61.3,-35.58"/>
+<path fill="none" stroke="blue" d="M35.95,-23.57C43.6,-26.08 52.84,-29.12 61.44,-31.95"/>
+<polygon fill="blue" stroke="blue" points="60.18,-35.21 70.77,-35.01 62.37,-28.56 60.18,-35.21"/>
 </g>
 <!-- Y -->
 <g id="node3" class="node">
 <title>Y</title>
-<text text-anchor="middle" x="162" y="-14.3" font-family="Times,serif" font-size="14.00">Y</text>
+<text xml:space="preserve" text-anchor="middle" x="162" y="-13.32" font-family="Times,serif" font-size="14.00">Y</text>
 </g>
 <!-- A&#45;&gt;Y -->
 <g id="edge3" class="edge">
 <title>A&#45;&gt;Y</title>
-<path fill="none" stroke="red" d="M46.38,-15.54C54.61,-14.91 63.67,-14.31 72,-14 87.99,-13.4 92.01,-13.4 108,-14 116.33,-14.31 125.39,-14.91 133.62,-15.54"/>
-<polygon fill="red" stroke="red" points="45.85,-12.07 36.17,-16.38 46.42,-19.05 45.85,-12.07"/>
-<polygon fill="red" stroke="red" points="133.58,-19.05 143.83,-16.38 134.15,-12.07 133.58,-19.05"/>
+<path fill="none" stroke="red" d="M47.13,-15.48C55.16,-14.87 63.92,-14.3 72,-14 87.99,-13.4 92.01,-13.4 108,-14 116.08,-14.3 124.84,-14.87 132.87,-15.48"/>
+<polygon fill="red" stroke="red" points="46.88,-11.99 37.2,-16.29 47.45,-18.97 46.88,-11.99"/>
+<polygon fill="red" stroke="red" points="132.55,-18.97 142.8,-16.29 133.12,-11.99 132.55,-18.97"/>
 </g>
 <!-- M&#45;&gt;Y -->
 <g id="edge2" class="edge">
 <title>M&#45;&gt;Y</title>
-<path fill="none" stroke="blue" d="M108.3,-35.31C116.1,-32.75 125.49,-29.67 134.17,-26.82"/>
-<polygon fill="blue" stroke="blue" points="135.49,-30.07 143.9,-23.62 133.3,-23.42 135.49,-30.07"/>
+<path fill="none" stroke="blue" d="M107.95,-35.43C115.6,-32.92 124.84,-29.88 133.44,-27.05"/>
+<polygon fill="blue" stroke="blue" points="134.37,-30.44 142.77,-23.99 132.18,-23.79 134.37,-30.44"/>
 </g>
 </g>
 </svg><p>For estimation, this graph is p-fixable, so <code>identify()</code> routes to the NPS-TMLE estimator.</p><pre><code class="language-julia hljs">identify(g_fd, :A, :Y).strategy</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">:p_fixable</code></pre><p>The same graph is also identified by the general ID algorithm:</p><pre><code class="language-julia hljs">id_fd = ID_algorithm(g_fd, :A, :Y)
@@ -74,30 +73,29 @@ r = x -&gt; round(x, sigdigits=4)
 draw_graph(g_bow; direction=&quot;LR&quot;)</code></pre><svg width="116pt" height="44pt"
  viewBox="0.00 0.00 116.00 44.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 40)">
-<title>%3</title>
-<polygon fill="white" stroke="transparent" points="-4,4 -4,-40 112,-40 112,4 -4,4"/>
+<polygon fill="white" stroke="none" points="-4,4 -4,-40 112,-40 112,4 -4,4"/>
 <!-- A -->
 <g id="node1" class="node">
 <title>A</title>
-<text text-anchor="middle" x="18" y="-14.3" font-family="Times,serif" font-size="14.00">A</text>
+<text xml:space="preserve" text-anchor="middle" x="18" y="-13.32" font-family="Times,serif" font-size="14.00">A</text>
 </g>
 <!-- Y -->
 <g id="node2" class="node">
 <title>Y</title>
-<text text-anchor="middle" x="90" y="-14.3" font-family="Times,serif" font-size="14.00">Y</text>
+<text xml:space="preserve" text-anchor="middle" x="90" y="-13.32" font-family="Times,serif" font-size="14.00">Y</text>
 </g>
 <!-- A&#45;&gt;Y -->
 <g id="edge1" class="edge">
 <title>A&#45;&gt;Y</title>
-<path fill="none" stroke="blue" d="M36.3,-12.08C44.02,-11.29 53.29,-11.06 61.89,-11.4"/>
-<polygon fill="blue" stroke="blue" points="61.68,-14.9 71.9,-12.1 62.16,-7.92 61.68,-14.9"/>
+<path fill="none" stroke="blue" d="M35.95,-12.12C43.43,-11.33 52.42,-11.08 60.86,-11.37"/>
+<polygon fill="blue" stroke="blue" points="60.49,-14.85 70.7,-12.04 60.96,-7.87 60.49,-14.85"/>
 </g>
 <!-- A&#45;&gt;Y -->
 <g id="edge2" class="edge">
 <title>A&#45;&gt;Y</title>
-<path fill="none" stroke="red" d="M46.33,-24.6C51.45,-24.8 56.79,-24.8 61.9,-24.59"/>
-<polygon fill="red" stroke="red" points="46.52,-21.11 36.3,-23.92 46.04,-28.09 46.52,-21.11"/>
-<polygon fill="red" stroke="red" points="62.16,-28.08 71.9,-23.9 61.68,-21.1 62.16,-28.08"/>
+<path fill="none" stroke="red" d="M47.31,-24.64C51.8,-24.79 56.44,-24.79 60.93,-24.63"/>
+<polygon fill="red" stroke="red" points="47.67,-21.16 37.46,-23.98 47.2,-28.14 47.67,-21.16"/>
+<polygon fill="red" stroke="red" points="60.96,-28.14 70.7,-23.96 60.49,-21.15 60.96,-28.14"/>
 </g>
 </g>
 </svg><pre><code class="language-julia hljs">id_bow = ID_algorithm(g_bow, :A, :Y)
@@ -124,4 +122,4 @@ nested = nested_fixability(g_hiv, :T, :CD4)
  p_fixable = is_p_fix(g_hiv, :T),
  nested_identified = nested.identified,
  ystar = nested.ystar,
- nested_order = nested.n_order)</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">(a_fixable = false, p_fixable = false, nested_identified = true, ystar = [:CD4, :ViralLoad, :Exercise, :Adherence, :Toxicity], nested_order = [:ViralLoad, :Income, :T, :Exercise, :Toxicity, :Adherence, :CD4])</code></pre><p>The nested diagnostics show which outcome ancestors remain after fixing treatment and which districts must be reachable by fixing vertices outside the district.</p><h2 id="Practical-Boundary"><a class="docs-heading-anchor" href="#Practical-Boundary">Practical Boundary</a><a id="Practical-Boundary-1"></a><a class="docs-heading-anchor-permalink" href="#Practical-Boundary" title="Permalink"></a></h2><p>Use the functions at different levels of generality:</p><ul><li><code>is_fix()</code> and <code>is_p_fix()</code> are simple graph checks.</li><li><code>nested_fixability()</code> explains the nested/fixing route used by the ANIPW estimator.</li><li><code>ID_algorithm()</code> answers the more general symbolic ADMG identification question and returns a hedge when the effect is not identified.</li><li><code>identify()</code> combines these checks for package routing.</li><li><code>estimate_id()</code> estimates symbolic ID functionals by finite-support plug-in when the variables are discrete.</li><li><code>estimate_causal()</code> estimates a-fixable, p-fixable, nested-fixable, and discrete ID-algorithm functionals.</li></ul><p>General ID can produce complicated functionals. Those functionals are useful identification results. For continuous or high-dimensional variables, they still require specialized estimation machinery beyond finite support enumeration.</p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../Graphs_and_Identification/">« Graphs and Identification</a><a class="docs-footer-nextpage" href="../Berkeley_Admissions_ID/">Berkeley Admissions with ID »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.17.0 on <span class="colophon-date" title="Wednesday 1 July 2026 18:48">Wednesday 1 July 2026</span>. Using Julia version 1.12.6.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+ nested_order = nested.n_order)</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">(a_fixable = false, p_fixable = false, nested_identified = true, ystar = [:CD4, :ViralLoad, :Exercise, :Adherence, :Toxicity], nested_order = [:ViralLoad, :Income, :T, :Exercise, :Toxicity, :Adherence, :CD4])</code></pre><p>The nested diagnostics show which outcome ancestors remain after fixing treatment and which districts must be reachable by fixing vertices outside the district.</p><h2 id="Practical-Boundary"><a class="docs-heading-anchor" href="#Practical-Boundary">Practical Boundary</a><a id="Practical-Boundary-1"></a><a class="docs-heading-anchor-permalink" href="#Practical-Boundary" title="Permalink"></a></h2><p>Use the functions at different levels of generality:</p><ul><li><code>is_fix()</code> and <code>is_p_fix()</code> are simple graph checks.</li><li><code>nested_fixability()</code> explains the nested/fixing route used by the ANIPW estimator.</li><li><code>ID_algorithm()</code> answers the more general symbolic ADMG identification question and returns a hedge when the effect is not identified.</li><li><code>identify()</code> combines these checks for package routing.</li><li><code>estimate_id()</code> estimates symbolic ID functionals by finite-support plug-in when the variables are discrete.</li><li><code>estimate_causal()</code> estimates a-fixable, p-fixable, nested-fixable, and discrete ID-algorithm functionals.</li></ul><p>General ID can produce complicated functionals. Those functionals are useful identification results. For continuous or high-dimensional variables, they still require specialized estimation machinery beyond finite support enumeration.</p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../Graphs_and_Identification/">« Graphs and Identification</a><a class="docs-footer-nextpage" href="../Berkeley_Admissions_ID/">Berkeley Admissions with ID »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.17.0 on <span class="colophon-date" title="Thursday 3 December 2026 16:44">Thursday 3 December 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
