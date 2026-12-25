@@ -219,12 +219,11 @@ end
 Estimate `E[outcome(a)]` from a symbolic ADMG ID expression using a
 finite-support plug-in estimator.
 
-This estimator enumerates the observed support of the graph variables and
-evaluates the ID functional using empirical conditional probabilities. It is
-intended for discrete variables. It also computes a finite-support delta-method
-EIF and Wald confidence interval for the plug-in functional. For continuous
-variables, use one of the specialized semiparametric estimators when the graph is
-a-, p-, or nested-fixable.
+For each combination of observed values we can count how often it occurs. For discrete
+variables we use the resulting empirical conditional probabilities in the ID formula. We
+also use the delta method on this finite support to get the EIF and a Wald interval for the
+plug-in estimate. With continuous variables I would use the semiparametric estimator for the
+particular case we have, a-, p- or nested-fixable.
 
 When `sample_weights` are supplied, integer-like weights are treated as
 frequency weights for the IDPlugin standard error by default. Non-integer weights

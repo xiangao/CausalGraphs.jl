@@ -234,7 +234,7 @@ SYSTEM: caught exception of type :MethodError while trying to print a failed Tas
 </section>
 <section id="graph-properties" class="level2">
 <h2 class="anchored" data-anchor-id="graph-properties">Graph Properties</h2>
-<p>Graph properties are the vocabulary used by identification algorithms. Parents and children describe direct arrows. Ancestors and descendants describe all directed upstream or downstream variables. Districts describe latent confounding. Markov blankets and Markov pillows are local adjustment sets used by the estimators.</p>
+<p>Take an arrow from A to B. We call A a parent of B and B a child of A. If we can get from A to B following a sequence of arrows we call A an ancestor of B and B a descendant of A. To see where we may have hidden confounding we look at districts. For local adjustment we use Markov blankets and Markov pillows.</p>
 <section id="parents-children-descendants-ancestors" class="level3">
 <h3 class="anchored" data-anchor-id="parents-children-descendants-ancestors">Parents, children, descendants, ancestors</h3>
 <div id="a9178a7f" class="cell" data-execution_count="6">
@@ -252,7 +252,7 @@ ancestors(:Y)   = [:Y, :M, :A]</code></pre>
 </section>
 <section id="districts-bidirected-connected-components" class="level3">
 <h3 class="anchored" data-anchor-id="districts-bidirected-connected-components">Districts (bidirected-connected components)</h3>
-<p>The <strong>district</strong> of a vertex is the set of vertices reachable by bidirected paths — encoding which variables share hidden common causes.</p>
+<p>Start at A and follow only bidirected edges. All the vertices we can get to this way together with A make up its <strong>district</strong>. Each bidirected edge allows for a hidden common cause.</p>
 <div id="7e78ecd3" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"district(:A) in frontdoor = "</span>, <span class="fu">district</span>(g_fd, <span class="op">:</span>A))</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"district(:M) in frontdoor = "</span>, <span class="fu">district</span>(g_fd, <span class="op">:</span>M))</span>
@@ -284,7 +284,7 @@ markov_pillow(:A)  = Symbol[]</code></pre>
 </section>
 <section id="reachable-closure" class="level3">
 <h3 class="anchored" data-anchor-id="reachable-closure">Reachable closure</h3>
-<p>The <strong>reachable closure</strong> of a set S is the smallest superset of S such that every vertex outside it is sequentially a-fixable. It is the core operation underlying One-Line ID.</p>
+<p>Suppose we want to keep the vertices in S. How small a set containing S can we get by successively fixing a-fixable vertices outside it? This is the <strong>reachable closure</strong> of S. We use this operation in One-Line ID.</p>
 <div id="21d8feb3" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>rc <span class="op">=</span> <span class="fu">reachable_closure</span>(g_fd, [<span class="op">:</span>Y])</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Reachable closure of {Y}: "</span>, rc.reachable_closure)</span>

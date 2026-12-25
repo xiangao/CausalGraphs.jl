@@ -84,10 +84,9 @@ id_fd = ID_algorithm(g_fd, :A, :Y)
  expression = string(id_fd.expression))
 ```
 
-The printed expression is intentionally compact. In the front-door graph it is
-the familiar formula: average the mediator distribution under the intervention,
-then average the mediator-outcome regression over the observed treatment
-distribution.
+What does the short expression give us in the front-door example? For each value of the
+mediator we average the outcome regression over the observed distribution of treatment. We
+then average these means using the distribution of the mediator under the intervention.
 
 ## Finite-Support Plug-In Estimation
 
@@ -147,10 +146,9 @@ because it points to the district structure responsible for the failure.
 
 ## Fixing Sequences
 
-Fixing is the graph operation that turns random vertices into intervention-like
-or conditioned-on vertices by removing incoming directed edges and bidirected
-edges involving the fixed node. A vertex is fixable when it is not in the same
-district as one of its proper descendants.
+Say we want to fix one vertex. Follow the directed paths out of it. Can we get to another
+vertex in its district? If we can’t, we can fix it. We remove the arrows into it and all the
+bidirected edges touching it. We now treat its value as given.
 
 ```@example admg_id
 g_bd = make_graph(
@@ -210,7 +208,7 @@ Use the functions at different levels of generality:
 - `estimate_causal()` estimates a-fixable, p-fixable, nested-fixable, and
   discrete ID-algorithm functionals.
 
-General ID can produce complicated functionals. Those functionals are useful
-identification results. For continuous or high-dimensional variables, they
-still require specialized estimation machinery beyond finite support
-enumeration.
+Suppose ID gives us a long expression. We’ve answered the identification question. How are
+we going to estimate all the terms? If the variables are continuous or we have many of them,
+going through the observed values one by one won’t do. We need an estimator suited to the
+particular expression.

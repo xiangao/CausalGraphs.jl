@@ -30,10 +30,9 @@ work by changing how participants approach the job search itself. The mediator
 `job_seek` captures job-search self-efficacy: whether participants feel more
 capable of conducting a successful search.
 
-The RDatasets version has 899 complete observations and is intended as an
-illustrative analysis file. Here the goal is to show a complete causal
-workflow: data, graph, identification, total-effect estimation, and a clearly
-labeled mediation decomposition.
+We have 899 complete observations in RDatasets. We use these data for illustration. We’ll
+draw the graph, check identification and estimate the total effect. We’ll then make a
+separate set of assumptions to decompose that effect.
 
 ## Mediation DAG
 
@@ -243,19 +242,18 @@ DAG assumptions, use `identify()` to separate total-effect identification from
 mechanism assumptions, and then use `Crumble.jl` when the target is a formal
 mediation estimand and the data support the required assumptions.
 
-The distinction matters in the next section. If the mediator-outcome
-relationship is confounded by an unmeasured variable, the total effect may
-still be identifiable from the graph, but the natural direct and indirect
-effects are no longer justified by the simple natural-effect formula. A
-different mediation estimand or additional measured mediator-outcome
-confounders would be needed before using a richer mediation estimator.
+Why do we need more assumptions? Suppose we left out a variable that affects both the
+mediator and the outcome. We may still be able to identify the total effect. But we can no
+longer use the simple formula for the natural direct and indirect effects. Before trying a
+more elaborate estimator we would have to measure the missing confounders or change the
+mediation effect we want to estimate.
 
 ## Mediator-Outcome Confounding
 
-The weakest link in many mediation analyses is the mediator-outcome
-relationship. Job-search self-efficacy is post-treatment, not randomized.
-Unmeasured optimism, family support, health, or local job-market conditions
-could affect both self-efficacy and depressive symptoms.
+We can randomize the offer of a place in the workshop. Can we randomize how confident a
+person feels about finding a job afterwards? Optimism, family support, health and the local
+job market may affect both this confidence and depressive symptoms. This is where I would
+worry about confounding.
 
 A sensitivity graph adds a bidirected edge between the mediator and outcome.
 This is different from the directed edge `job_seek -> depress2`, which is the

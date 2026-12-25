@@ -22,8 +22,8 @@ formula is:
 E[Y(a)] = sum_x E[Y | A=a, X=x] P(X=x)
 ```
 
-The a-fixable check is the ADMG version of this adjustment logic. The package
-uses the treatment's Markov pillow as the adjustment set.
+If we have an ADMG we can check whether treatment is a-fixable. If it is, we adjust for the
+variables in its Markov pillow.
 
 In this example, the only noncausal path from `A` to `Y` is `A <- X -> Y`.
 Conditioning on `X` blocks that path. After conditioning on `X`, treatment
@@ -73,9 +73,10 @@ The true ACE is 2.0. For an a-fixable treatment, `estimate_causal()` uses the
 Markov pillow of the treatment as the adjustment set and returns TMLE,
 one-step/AIPW, G-computation, and IPW estimates.
 
-G-computation models the outcome regression. IPW models the propensity score.
-One-step/AIPW and TMLE combine both nuisance models; TMLE additionally updates
-the outcome regression to solve the efficient influence-function equation.
+Which regression should we run? With g-computation we regress the outcome on treatment and
+the covariates. For IPW we estimate the propensity score. For one-step AIPW and TMLE we fit
+both models. For TMLE we also update the outcome regression to solve the efficient influence
+function equation.
 
 ## Front-Door / P-Fixable
 
@@ -91,10 +92,10 @@ The classical front-door functional is:
 E[Y(a)] = sum_m P(M=m | A=a) sum_a' E[Y | M=m, A=a'] P(A=a')
 ```
 
-The package uses the broader p-fixable/NPS route. A treatment is p-fixable when
-none of its children are in its bidirected-connected district. Intuitively,
-treatment may be confounded with the outcome, but its immediate causal children
-are not hidden-confounded with treatment.
+Suppose treatment and outcome have a common cause we haven’t measured. Can we still do
+something? Look at the children of treatment. If we can’t reach any of them from treatment
+by a path of bidirected edges, treatment is p-fixable. We use the more general NPS approach
+in this case.
 
 Here `A` is in the same district as `Y`, so backdoor adjustment fails. But `M`,
 the child of `A`, is not in that district. The graph identifies the effect by

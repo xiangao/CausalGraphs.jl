@@ -119,11 +119,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>This vignette uses the Berkeley graduate admissions data distributed with R and mirrored by <a href="https://vincentarelbundock.github.io/Rdatasets/doc/datasets/UCBAdmissions.html">RDatasets</a>. The data are a three-way table of admission outcome, applicant gender, and department for the 1973 admissions cycle.</p>
+<p>For 1973 we know how many women and how many men applied to each graduate department in the Berkeley data and how many of each were admitted. We use this three-way table from R. We can get it from <a href="https://vincentarelbundock.github.io/Rdatasets/doc/datasets/UCBAdmissions.html">RDatasets</a> too.</p>
 <p>The causal question is:</p>
 <pre class="text"><code>What would the admission rate be if applicant gender were set to female rather
 than male, under a front-door graph where department choice mediates the effect?</code></pre>
-<p>This is an identification example, not a substantive claim that the graph is true. The point is to show the full applied workflow for a finite-support Pearl-Shpitser ID functional:</p>
+<p>I’ll assume a graph so we can see how to use the Pearl-Shpitser ID algorithm with a finite number of possible values for each variable. We have no reason to take this particular graph as given.</p>
 <ol type="1">
 <li>state a graph;</li>
 <li>run <code>identify()</code> and <code>ID_algorithm()</code>;</li>
@@ -274,7 +274,7 @@ Pr(admitted | male)   = 0.4452
 raw difference        = -0.1416</code></pre>
 </div>
 </div>
-<p>This raw comparison mixes two things: differences in department application patterns and differences in admission rates within departments. The graph below turns one possible explanation into a formal identification problem.</p>
+<p>Say women applied more often to the departments that admitted few people. We could see a lower admission rate for women even if within every department the two rates were the same. How would we set up the identification problem? Here is one possible graph.</p>
 </section>
 <section id="front-door-admg" class="level2">
 <h2 class="anchored" data-anchor-id="front-door-admg">2. Front-Door ADMG</h2>
@@ -341,7 +341,7 @@ A &lt;-&gt; Y</code></pre>
 functional:    sum_{dept} P(dept | female) * sum_{female} P(female) * P(admitted | female, dept)</code></pre>
 </div>
 </div>
-<p>For the front-door graph, the expression averages the mediator distribution under the intervention and combines it with the observed treatment-mediator- outcome law. Because all graph variables have finite support, the functional can be evaluated by empirical conditional probabilities.</p>
+<p>For a given department we can look up the two admission rates and average them using the overall gender distribution. In the front-door formula we then average across departments using the distribution of department choice under the intervention. Since we have finite support we can get all these conditional probabilities by counting.</p>
 </section>
 <section id="estimate-the-id-functional" class="level2">
 <h2 class="anchored" data-anchor-id="estimate-the-id-functional">4. Estimate the ID Functional</h2>
@@ -379,7 +379,7 @@ ID ACE            = -0.1711
 ID SE             = 0.01163</code></pre>
 </div>
 </div>
-<p>The estimate is different from the raw admission-rate contrast because it answers a different question. The raw contrast conditions on the applicant mix as observed. The ID functional uses the front-door graph to combine department choice and within-department admission patterns into an interventional quantity.</p>
+<p>In the raw comparison we use the mix of applicants we saw. For the ID estimate we ask what we would get under the intervention. With our front-door graph we combine the department choices and the admission rates within departments differently. Hence the difference in the two estimates.</p>
 </section>
 <section id="sensitivity-graph" class="level2">
 <h2 class="anchored" data-anchor-id="sensitivity-graph">5. Sensitivity Graph</h2>

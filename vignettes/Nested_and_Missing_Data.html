@@ -129,7 +129,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>nested-fixable effects</strong> in ADMGs with more complicated hidden-confounding structure;</li>
 <li><strong>missing-data weighting</strong> using missingness DAGs (mDAGs).</li>
 </ol>
-<p>The common theme is identification before estimation. The graph determines whether the target law can be represented using observed data. Only after that step does the package construct weights and nuisance regressions.</p>
+<p>Before fitting a regression or calculating a weight, what do we have to check? We use the graph to see whether we can write the distribution we want in terms of the distribution of what we observe.</p>
 <section id="setup" class="level2">
 <h2 class="anchored" data-anchor-id="setup">Setup</h2>
 <div id="bceebe55" class="cell" data-execution_count="1">
@@ -149,8 +149,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="the-identification-hierarchy" class="level3">
 <h3 class="anchored" data-anchor-id="the-identification-hierarchy">The identification hierarchy</h3>
 <pre><code>a-fixable  ⊂  p-fixable  ⊂  nested-fixable  ⊂  identified</code></pre>
-<p>A treatment is <strong>nested-fixable</strong> when the effect is identified by the One-Line ID algorithm, but is <strong>neither a-fixable nor p-fixable</strong>. This occurs when a <em>child</em> of the treatment shares a hidden common cause with the treatment — so neither backdoor nor front-door adjustment is sufficient.</p>
-<p>The word “nested” comes from nested Markov models for ADMGs. In these models, identification is described by repeatedly “fixing” variables: moving a variable from random to fixed status and updating the kernel that describes the remaining random variables. If a valid fixing sequence isolates the target counterfactual distribution, the effect is identified even though no ordinary adjustment set or classical front-door formula exists.</p>
+<p>Look at the <em>child</em>ren of treatment. Suppose one of them shares a hidden cause with treatment. We fail both the a-fixability and the p-fixability checks. What if One-Line ID still gives us the effect? We call the treatment <strong>nested-fixable</strong>.</p>
+<p>Why do we call it “nested”? In a nested Markov model for an ADMG we can move one variable at a time from the random variables to the fixed ones. Each time we have to change the kernel for those still random. If we can get the counterfactual distribution we want by a valid sequence of these operations we have identification.</p>
 <p>Operationally, <code>identify()</code> uses a One-Line ID style check. If it passes, <code>estimate_causal()</code> routes to nested IPW estimators. These estimators construct rebalancing weights associated with the intrinsic kernels of the relevant districts. ANIPW augments those weights with outcome regression terms, in the same spirit that AIPW augments ordinary IPW.</p>
 </section>
 <section id="example-hiv-treatment-graph" class="level3">
@@ -338,7 +338,7 @@ NIPW:  ACE = 2.246</code></pre>
 <section id="nested-rebalancing-weights" class="level3">
 <h3 class="anchored" data-anchor-id="nested-rebalancing-weights">Nested rebalancing weights</h3>
 <p>The ANIPW estimator builds <strong>nested rebalancing weights</strong> through the intrinsic kernel of each modified district. After reweighting, propensity and outcome regression are estimated by weighted GLM.</p>
-<p>The practical interpretation is similar to ordinary IPW but with more graph structure. Ordinary IPW balances treatment groups with respect to measured confounders. Nested rebalancing weights balance the pieces of the observed law that appear in the nested identification formula. This is why nested-fixable estimation is available even when neither a single adjustment set nor a front-door mediator formula is valid.</p>
+<p>What do we balance with ordinary IPW? We try to get the same distribution of the measured confounders for the treated and the controls. Here we have to balance the parts of the observed distribution entering the nested formula. This is how we can estimate an effect even if we can’t find an ordinary adjustment set or use the classical front-door formula.</p>
 <div id="e39f1b41" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>rw <span class="op">=</span> res_hiv[<span class="op">:</span>rw]</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="pp">@printf</span>(<span class="st">"Rebalancing weights — min: %.3f  max: %.3f  mean: %.3f</span><span class="sc">\n</span><span class="st">"</span>,</span>
@@ -354,7 +354,7 @@ NIPW:  ACE = 2.246</code></pre>
 <h2 class="anchored" data-anchor-id="part-2-missing-data-with-mdags">Part 2: Missing Data with mDAGs</h2>
 <p>When covariates are <strong>missing at random</strong> (MAR), CausalGraphs.jl identifies and estimates the missing-data propensity scores, producing per-row IPW weights for <code>estimate_causal()</code>.</p>
 <p>An <strong>mDAG</strong> extends a causal graph with missingness indicators. A variable such as <code>X</code> has an indicator <code>R_X</code> showing whether <code>X</code> is observed. Edges into <code>R_X</code> encode the missingness mechanism. For example, <code>T -&gt; R_X</code> says treatment status affects whether <code>X</code> is observed; <code>X -&gt; R_X</code> says missingness depends on the value of <code>X</code> itself.</p>
-<p>The key identification question is whether the target full-data law can be recovered from the observed-data law. If the missingness process is recoverable, the package estimates observation probabilities and forms inverse probability weights. Those weights can then be passed to the causal estimator, so the causal analysis is performed on complete cases weighted back toward the target population.</p>
+<p>Suppose we had observed everyone. Could we get the distribution we would have seen from the data we actually have? When we can recover it we estimate the probabilities of observation. We give each complete case a weight equal to the reciprocal of its probability. We can now estimate the effect using the complete cases to represent the target population.</p>
 <p>This separates two assumptions:</p>
 <ul>
 <li>the <strong>causal ADMG</strong> says how treatment, outcome, and covariates relate;</li>

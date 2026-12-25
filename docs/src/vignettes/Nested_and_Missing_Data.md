@@ -8,22 +8,21 @@ This vignette shows the two pieces that go beyond standard backdoor/front-door
 workflows: nested-fixable effects and missing-data weighting. All datasets are
 simulated.
 
-The common theme is identification before estimation. The graph determines
-whether the target law can be represented using observed data. Only after that
-step does the package construct weights and nuisance regressions.
+Before fitting a regression or calculating a weight, what do we have to check? We use the
+graph to see whether we can write the distribution we want in terms of the distribution of
+what we observe.
 
 ## Nested-Fixable Effects
 
-A treatment is nested-fixable when the target effect is identified by a
-One-Line ID style fixing sequence, but the treatment is neither a-fixable nor
-p-fixable. This happens in ADMGs where hidden-confounding structure is too
-complex for ordinary backdoor adjustment or a front-door/NPS argument.
+Say we fail both the a-fixability and the p-fixability checks. We can’t use the ordinary
+backdoor or front-door/NPS arguments with the hidden confounding we have in this ADMG. What
+if we can identify the effect by a sequence of fixing operations as in One-Line ID? We call
+treatment nested-fixable in this case.
 
-The word "nested" comes from nested Markov models for ADMGs. Identification is
-described by repeatedly "fixing" variables: moving a variable from random to
-fixed status and updating the kernel for the remaining random variables. If a
-valid fixing sequence isolates the target counterfactual distribution, the
-effect is identified.
+Why do we call it “nested”? In a nested Markov model for an ADMG we can move one variable at
+a time from the random variables to the fixed ones. Each time we have to change the kernel
+for those still random. If we can get the counterfactual distribution we want by a valid
+sequence of these operations we have identification.
 
 ```@example nested_missing
 using CausalGraphs, DataFrames, Random
@@ -61,10 +60,10 @@ draw_graph(graph; direction="TB")
 For nested-fixable effects, `estimate_causal()` returns augmented nested IPW
 (ANIPW) and nested IPW (NIPW) estimates.
 
-Nested rebalancing weights are analogous to ordinary IPW, but they balance the
-pieces of the observed law that appear in the nested identification formula.
-ANIPW augments those weights with outcome regression terms, in the same spirit
-that AIPW augments ordinary IPW.
+Recall that with IPW we balance the measured confounders. Here we have to balance the parts
+of the observed distribution entering the nested formula. We use the nested rebalancing
+weights. For ANIPW we add outcome regression terms much as we did when we went from IPW to
+AIPW.
 
 In this example, `Toxicity` is both a child of `T` and in the same district as
 `T`, so p-fixability fails. The nested route is needed because the effect is
@@ -104,8 +103,9 @@ observation probabilities and forms inverse-probability weights. Those weights
 can be passed to `estimate_causal(...; sample_weights=wts)` so complete cases
 are weighted back toward the target population.
 
-This separates two assumptions: the causal ADMG describes treatment, outcome,
-and covariates; the mDAG describes how values become missing.
+We draw two graphs. We put our assumptions about the covariates, treatment and outcome in
+the ADMG. How did we come to observe some values and miss others? We put these assumptions
+in the mDAG.
 
 For a simple MAR graph, if the probability of observing `X` depends only on
 fully observed variables, complete cases can be weighted by the inverse

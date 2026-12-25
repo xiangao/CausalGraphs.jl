@@ -7,9 +7,9 @@ format:
 jupyter: julia-1.12
 ---
 
-This vignette covers estimation for the two most common identification
-strategies: a-fixable (backdoor) and p-fixable (front-door / NPS).
-It uses simulated examples where the true effect is known.
+We start with a graph where we can adjust for the variables in the Markov pillow of
+treatment. We have a-fixability and use backdoor adjustment. We then take an example where
+we have p-fixability and can use the front-door argument.
 
 Both examples follow the same workflow:
 
@@ -101,8 +101,8 @@ first(df_bd, 3)
 - **TMLE** updates the outcome regression using the propensity score so that
   the final estimate solves the efficient influence-function equation.
 
-They estimate the same identified target under the graph, but they use
-different nuisance-modeling strategies.
+Given the graph we want to estimate the same quantity in each case. We differ in which
+nuisance functions we estimate and how.
 
 ```{julia}
 res_bd = estimate_causal(a=[1,0], data=df_bd, graph=g_bd,

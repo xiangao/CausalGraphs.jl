@@ -14,9 +14,9 @@ workflows are not enough:
    structure;
 2. **missing-data weighting** using missingness DAGs (mDAGs).
 
-The common theme is identification before estimation. The graph determines
-whether the target law can be represented using observed data. Only after that
-step does the package construct weights and nuisance regressions.
+Before fitting a regression or calculating a weight, what do we have to check? We use the
+graph to see whether we can write the distribution we want in terms of the distribution of
+what we observe.
 
 ## Setup
 
@@ -38,17 +38,14 @@ logistic(x) = inv(1 + exp(-x))
 a-fixable  ⊂  p-fixable  ⊂  nested-fixable  ⊂  identified
 ```
 
-A treatment is **nested-fixable** when the effect is identified by the
-One-Line ID algorithm, but is **neither a-fixable nor p-fixable**. This
-occurs when a *child* of the treatment shares a hidden common cause with
-the treatment — so neither backdoor nor front-door adjustment is sufficient.
+Look at the *child*ren of treatment. Suppose one of them shares a hidden cause with
+treatment. We fail both the a-fixability and the p-fixability checks. What if One-Line ID
+still gives us the effect? We call the treatment **nested-fixable**.
 
-The word "nested" comes from nested Markov models for ADMGs. In these models,
-identification is described by repeatedly "fixing" variables: moving a
-variable from random to fixed status and updating the kernel that describes the
-remaining random variables. If a valid fixing sequence isolates the target
-counterfactual distribution, the effect is identified even though no ordinary
-adjustment set or classical front-door formula exists.
+Why do we call it “nested”? In a nested Markov model for an ADMG we can move one variable at
+a time from the random variables to the fixed ones. Each time we have to change the kernel
+for those still random. If we can get the counterfactual distribution we want by a valid
+sequence of these operations we have identification.
 
 Operationally, `identify()` uses a One-Line ID style check. If it passes,
 `estimate_causal()` routes to nested IPW estimators. These estimators construct
@@ -169,12 +166,10 @@ The ANIPW estimator builds **nested rebalancing weights** through the
 intrinsic kernel of each modified district. After reweighting, propensity
 and outcome regression are estimated by weighted GLM.
 
-The practical interpretation is similar to ordinary IPW but with more graph
-structure. Ordinary IPW balances treatment groups with respect to measured
-confounders. Nested rebalancing weights balance the pieces of the observed law
-that appear in the nested identification formula. This is why nested-fixable
-estimation is available even when neither a single adjustment set nor a
-front-door mediator formula is valid.
+What do we balance with ordinary IPW? We try to get the same distribution of the measured
+confounders for the treated and the controls. Here we have to balance the parts of the
+observed distribution entering the nested formula. This is how we can estimate an effect
+even if we can’t find an ordinary adjustment set or use the classical front-door formula.
 
 ```{julia}
 rw = res_hiv[:rw]
@@ -196,12 +191,10 @@ as `X` has an indicator `R_X` showing whether `X` is observed. Edges into
 status affects whether `X` is observed; `X -> R_X` says missingness depends on
 the value of `X` itself.
 
-The key identification question is whether the target full-data law can be
-recovered from the observed-data law. If the missingness process is
-recoverable, the package estimates observation probabilities and forms inverse
-probability weights. Those weights can then be passed to the causal estimator,
-so the causal analysis is performed on complete cases weighted back toward the
-target population.
+Suppose we had observed everyone. Could we get the distribution we would have seen from the
+data we actually have? When we can recover it we estimate the probabilities of observation.
+We give each complete case a weight equal to the reciprocal of its probability. We can now
+estimate the effect using the complete cases to represent the target population.
 
 This separates two assumptions:
 

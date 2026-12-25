@@ -209,7 +209,7 @@ SYSTEM: caught exception of type :MethodError while trying to print a failed Tas
 functional: sum_{M} P(M | A) * sum_{A} P(A) * P(Y | A, M)</code></pre>
 </div>
 </div>
-<p>The printed expression is intentionally compact. In the front-door graph it is the familiar formula: average the mediator distribution under the intervention, then average the mediator-outcome regression over the observed treatment distribution.</p>
+<p>What does the short expression give us in the front-door example? For each value of the mediator we average the outcome regression over the observed distribution of treatment. We then average these means using the distribution of the mediator under the intervention.</p>
 </section>
 <section id="finite-support-plug-in-estimation" class="level2">
 <h2 class="anchored" data-anchor-id="finite-support-plug-in-estimation">Finite-Support Plug-In Estimation</h2>
@@ -283,7 +283,7 @@ hedge:      (S = [:Y], F = [:A, :Y], treatment = [:A], outcome = [:Y])</code></p
 </section>
 <section id="fixing-sequences" class="level2">
 <h2 class="anchored" data-anchor-id="fixing-sequences">Fixing Sequences</h2>
-<p>Fixing is the graph operation that turns random vertices into intervention-like or conditioned-on vertices by removing incoming directed edges and bidirected edges involving the fixed node. A vertex is fixable when it is not in the same district as one of its proper descendants.</p>
+<p>Say we want to fix one vertex. Follow the directed paths out of it. Can we get to another vertex in its district? If we can’t, we can fix it. We remove the arrows into it and all the bidirected edges touching it. We now treat its value as given.</p>
 <p>The helper <code>fixing_sequence()</code> tries to fix a requested set of nodes and returns the order it found.</p>
 <div id="91622b93" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>g_bd <span class="op">=</span> <span class="fu">make_graph</span>(</span>
@@ -342,7 +342,7 @@ nested order:     [:ViralLoad, :Income, :T, :Exercise, :Toxicity, :Adherence, :C
 <li><code>estimate_id()</code> estimates symbolic ID functionals by finite-support plug-in when the variables are discrete.</li>
 <li><code>estimate_causal()</code> estimates a-fixable, p-fixable, nested-fixable, and discrete ID-algorithm functionals.</li>
 </ul>
-<p>This separation is deliberate. General ID can produce complicated functionals. Those functionals are useful identification results. For continuous or high-dimensional variables, they still require specialized estimation machinery beyond finite support enumeration.</p>
+<p>Suppose ID gives us a long expression. We’ve answered the identification question. How are we going to estimate all the terms? If the variables are continuous or we have many of them, going through the observed values one by one won’t do. We need an estimator suited to the particular expression.</p>
 </section>
 
 </main>

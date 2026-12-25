@@ -1,11 +1,8 @@
 # CausalGraphs.jl
 
-`CausalGraphs.jl` is the Julia package I use for working with causal graphs
-when some variables may be hidden. The main object is an ADMG: directed edges
-for causal relations and bidirected edges for unobserved common causes.
+Suppose we suspect that two observed variables have a common cause but we don’t observe it. In `CausalGraphs.jl` I draw a bidirected edge between them. I use an ordinary arrow for a causal relation. The graph I use here is an ADMG.
 
-The package tries to keep the workflow close to the way the identification
-argument is written:
+I find it convenient to start with the graph. We proceed as follows.
 
 1. Build an ADMG with directed and bidirected edges.
 2. Check whether an effect is a-fixable, p-fixable, nested-fixable, identified
@@ -14,10 +11,11 @@ argument is written:
 4. Optionally identify missing-data mechanisms on an mDAG and pass
    inverse-probability weights into the causal estimator.
 
-The package has graph utilities, backdoor TMLE, front-door/NPS TMLE, nested
-ANIPW/NIPW, simple parametric nuisance fits, optional MLJ learners, symbolic
-Pearl-Shpitser ID for ADMGs, finite-support plug-in estimation for discrete ID
-functionals, and missing-data weighting for mDAGs.
+Suppose we can adjust for a set of observed variables. We can use backdoor TMLE. What if we
+can’t? Depending on the graph we can try front-door or NPS TMLE, nested ANIPW or NIPW. We
+can fit the nuisance functions parametrically or use MLJ. We also have graph utilities, the
+symbolic Pearl-Shpitser ID algorithm for ADMGs, a plug-in estimator for discrete ID
+functionals with finite support and missing-data weights for mDAGs.
 
 `CausalGraphs.jl` brings together ideas and workflows from Anna Guo and Razieh
 Nabi's R packages [`flexCausal`](https://github.com/annaguo-bios/flexCausal)
@@ -141,8 +139,9 @@ the graph:
 | nested-fixable | `:ANIPW`, `:NIPW` |
 | ID-algorithm | `:IDPlugin` with finite-support EIF CIs for discrete variables |
 
-The ID plug-in estimator enumerates observed supports, so it is appropriate for
-discrete variables. It is not a general continuous-variable TMLE.
+Why the restriction to discrete variables? For the ID plug-in estimate we go through every
+value in the observed support. We don’t get a general TMLE for continuous variables this
+way.
 
 If [`NPCausal.jl`](https://github.com/xiangao/NPCausal.jl) is also installed
 and loaded, `estimate_causal_npcausal(...)` can use `CausalGraphs.jl` for
@@ -200,16 +199,11 @@ superlearner(binary=true)
 superlearner(binary=false)
 ```
 
-Cross-fitting is available for MLJ/SuperLearner fits. `sample_weights` are
-currently supported for the default/GLM nuisance fits, but not for cross-fitted
-MLJ models.
+With MLJ/SuperLearner we can fit on one part of the sample and predict on another. Can we use `sample_weights` too? For now we can use them with the default or GLM fits. We can’t use them with cross-fitted MLJ models.
 
 ### Missing Data
 
-`make_mdag()`, `ID_algorithm()`, and `propensity()` implement missing-data
-identification and missingness propensity estimation inside CausalGraphs.jl.
-`compute_missing_weights()` converts those propensities into inverse-probability
-weights that can be passed to `estimate_causal`.
+I use `make_mdag()`, `ID_algorithm()`, and `propensity()` in CausalGraphs.jl to see whether we can identify the missingness probabilities and to estimate them. Given the estimates I use `compute_missing_weights()` to get the inverse probability weights for `estimate_causal`.
 
 ```julia
 using CausalGraphs, DataFrames
@@ -300,22 +294,23 @@ For a-fixable effects, the package uses the Markov pillow of the treatment as
 the adjustment set. It estimates `E[Y | A, mp(A)]` and `P(A | mp(A))`, then
 returns plug-in/G-computation, IPW, one-step/AIPW, and TMLE estimates.
 
-For p-fixable effects, the graph is decomposed into pre-treatment variables,
-variables in the treatment district, and the remaining post-treatment
-variables. The NPS estimator fits an outcome regression and sequential
-regressions along a topological order, using density-ratio terms to construct
-the observed-data estimating equation. The TMLE iteratively targets the
-propensity, outcome regression, and sequential regressions until the empirical
-estimating equation is small or the iteration limit is reached.
+Suppose we have a p-fixable effect. Which variables precede treatment? Which are in the
+district of the treatment? We need these two groups and the remaining post-treatment
+variables. For NPS we fit the outcome regression and then a sequence of regressions in
+topological order. We use density ratios in the observed-data estimating equation. How do we
+get the TMLE? We update the propensity, the outcome regression and the successive
+regressions until the empirical estimating equation is close to zero or we reach the
+iteration limit.
 
-For nested-fixable effects, the package uses a One-Line-ID style check to
-construct the relevant outcome ancestors and modified districts. It computes
-nested rebalancing weights through intrinsic kernels, then estimates the effect
-with nested IPW and augmented nested IPW.
+Suppose we have neither of the first two cases. Can we still estimate the effect? For a
+nested-fixable effect we find the ancestors of the outcome and the modified districts as in
+One-Line-ID. From the intrinsic kernels we get the nested rebalancing weights. We can now
+calculate the nested IPW estimate. We can also augment it with the outcome regressions.
 
-Missing-data adjustment is handled by the mDAG tools in CausalGraphs.jl:
-the package identifies missingness propensities, estimates them, converts them
-to row weights, and passes those weights through the causal estimator.
+Suppose one person has twice the probability of being observed as another. For inverse
+probability weighting we want to give that person half as much weight. We use the mDAG tools
+in CausalGraphs.jl to identify and estimate the probabilities. We then use the resulting
+weights on the rows in estimating the causal effect.
 
 ## R-to-Julia Naming
 

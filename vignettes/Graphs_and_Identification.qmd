@@ -82,11 +82,10 @@ println("```")
 
 ## Graph Properties
 
-Graph properties are the vocabulary used by identification algorithms. Parents
-and children describe direct arrows. Ancestors and descendants describe all
-directed upstream or downstream variables. Districts describe latent
-confounding. Markov blankets and Markov pillows are local adjustment sets used
-by the estimators.
+Take an arrow from A to B. We call A a parent of B and B a child of A. If we can get from A
+to B following a sequence of arrows we call A an ancestor of B and B a descendant of A. To
+see where we may have hidden confounding we look at districts. For local adjustment we use
+Markov blankets and Markov pillows.
 
 ### Parents, children, descendants, ancestors
 
@@ -99,8 +98,9 @@ println("ancestors(:Y)   = ", ancestors(g_fd, [:Y]))
 
 ### Districts (bidirected-connected components)
 
-The **district** of a vertex is the set of vertices reachable by
-bidirected paths — encoding which variables share hidden common causes.
+Start at A and follow only bidirected edges. All the vertices we can get to this way
+together with A make up its **district**. Each bidirected edge allows for a hidden common
+cause.
 
 ```{julia}
 println("district(:A) in frontdoor = ", district(g_fd, :A))
@@ -121,9 +121,9 @@ println("markov_pillow(:A)  = ", markov_pillow(g_fd, :A; treatment=:A))
 
 ### Reachable closure
 
-The **reachable closure** of a set S is the smallest superset of S such
-that every vertex outside it is sequentially a-fixable. It is the core
-operation underlying One-Line ID.
+Suppose we want to keep the vertices in S. How small a set containing S can we get by
+successively fixing a-fixable vertices outside it? This is the **reachable closure** of S.
+We use this operation in One-Line ID.
 
 ```{julia}
 rc = reachable_closure(g_fd, [:Y])

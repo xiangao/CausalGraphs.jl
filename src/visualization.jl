@@ -13,9 +13,8 @@ end
 
 Return a Graphviz DOT representation of an ADMG.
 
-Directed edges are blue. Bidirected edges, which represent hidden common
-causes, are red and drawn with arrowheads at both ends. Fixed vertices are
-drawn with square node shapes.
+If we see a blue arrow from A to B we have a directed edge. In red we draw an arrowhead at
+both ends to allow for a hidden common cause. We use a square for a vertex we have fixed.
 """
 function to_dot(g::ADMG; direction="LR")
     rankdir = _layout_direction(direction)

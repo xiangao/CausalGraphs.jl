@@ -14,8 +14,9 @@ observed data distribution under those assumptions.
 
 ## Constructing an ADMG
 
-An acyclic directed mixed graph has directed edges for observed causal
-relationships and bidirected edges for latent common causes.
+Suppose we draw an arrow from A to B. We are saying that A affects B directly. If we draw an
+arrowhead at both ends we are allowing for a common cause we don’t observe. We use both
+kinds of edges in an acyclic directed mixed graph.
 
 In an ADMG:
 
@@ -50,11 +51,10 @@ draw_graph(g_bd; direction="LR")
 
 ## Graph Properties
 
-Graph properties are the vocabulary used by identification algorithms. Parents
-and children describe direct arrows. Ancestors and descendants describe all
-directed upstream or downstream variables. Districts are bidirected-connected
-components and encode latent confounding. Markov pillows are local adjustment
-sets used by the a-fixable/backdoor estimator.
+Following one arrow we go from a parent to a child. Following a sequence of arrows we go
+from an ancestor to a descendant. What if we follow only bidirected edges? We get the
+district, which tells us about hidden confounding. For backdoor adjustment with an a-fixable
+treatment we use its Markov pillow.
 
 ```@example graphs_identification
 parents(g_fd, :M)

@@ -126,7 +126,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>This vignette covers estimation for the two most common identification strategies: a-fixable (backdoor) and p-fixable (front-door / NPS). It uses simulated examples where the true effect is known.</p>
+<p>We start with a graph where we can adjust for the variables in the Markov pillow of treatment. We have a-fixability and use backdoor adjustment. We then take an example where we have p-fixability and can use the front-door argument.</p>
 <p>Both examples follow the same workflow:</p>
 <ol type="1">
 <li>write down the ADMG that encodes the causal assumptions;</li>
@@ -234,7 +234,7 @@ X → Y</code></pre>
 <li><strong>One-step/AIPW</strong> combines outcome and propensity nuisance models.</li>
 <li><strong>TMLE</strong> updates the outcome regression using the propensity score so that the final estimate solves the efficient influence-function equation.</li>
 </ul>
-<p>They estimate the same identified target under the graph, but they use different nuisance-modeling strategies.</p>
+<p>Given the graph we want to estimate the same quantity in each case. We differ in which nuisance functions we estimate and how.</p>
 <div id="64617e35" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>res_bd <span class="op">=</span> <span class="fu">estimate_causal</span>(a<span class="op">=</span>[<span class="fl">1</span>,<span class="fl">0</span>], data<span class="op">=</span>df_bd, graph<span class="op">=</span>g_bd,</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>                          treatment<span class="op">=:</span>A, outcome<span class="op">=:</span>Y)</span>

@@ -7,11 +7,7 @@ format:
 jupyter: julia-1.12
 ---
 
-This vignette uses the Berkeley graduate admissions data distributed with R and
-mirrored by
-[RDatasets](https://vincentarelbundock.github.io/Rdatasets/doc/datasets/UCBAdmissions.html).
-The data are a three-way table of admission outcome, applicant gender, and
-department for the 1973 admissions cycle.
+For 1973 we know how many women and how many men applied to each graduate department in the Berkeley data and how many of each were admitted. We use this three-way table from R. We can get it from [RDatasets](https://vincentarelbundock.github.io/Rdatasets/doc/datasets/UCBAdmissions.html) too.
 
 The causal question is:
 
@@ -20,9 +16,9 @@ What would the admission rate be if applicant gender were set to female rather
 than male, under a front-door graph where department choice mediates the effect?
 ```
 
-This is an identification example, not a substantive claim that the graph is
-true. The point is to show the full applied workflow for a finite-support
-Pearl-Shpitser ID functional:
+I’ll assume a graph so we can see how to use the Pearl-Shpitser ID algorithm with a finite
+number of possible values for each variable. We have no reason to take this particular graph
+as given.
 
 1. state a graph;
 2. run `identify()` and `ID_algorithm()`;
@@ -94,9 +90,9 @@ male_rate = weighted_mean(data.admitted[data.female .== 0],
 @printf("raw difference        = %.4g\n", female_rate - male_rate)
 ```
 
-This raw comparison mixes two things: differences in department application
-patterns and differences in admission rates within departments. The graph below
-turns one possible explanation into a formal identification problem.
+Say women applied more often to the departments that admitted few people. We could see a
+lower admission rate for women even if within every department the two rates were the same.
+How would we set up the identification problem? Here is one possible graph.
 
 ## 2. Front-Door ADMG
 
@@ -153,10 +149,10 @@ println("ID identified: ", id.identified)
 println("functional:    ", id.expression)
 ```
 
-For the front-door graph, the expression averages the mediator distribution
-under the intervention and combines it with the observed treatment-mediator-
-outcome law. Because all graph variables have finite support, the functional can
-be evaluated by empirical conditional probabilities.
+For a given department we can look up the two admission rates and average them using the
+overall gender distribution. In the front-door formula we then average across departments
+using the distribution of department choice under the intervention. Since we have finite
+support we can get all these conditional probabilities by counting.
 
 ## 4. Estimate the ID Functional
 
@@ -190,11 +186,10 @@ r = x -> round(x, sigdigits=4)
 @printf("ID SE             = %.4g\n", id_res[:IDPlugin].standard_error)
 ```
 
-The estimate is different from the raw admission-rate contrast because it
-answers a different question. The raw contrast conditions on the applicant mix
-as observed. The ID functional uses the front-door graph to combine department
-choice and within-department admission patterns into an interventional
-quantity.
+In the raw comparison we use the mix of applicants we saw. For the ID estimate we ask what
+we would get under the intervention. With our front-door graph we combine the department
+choices and the admission rates within departments differently. Hence the difference in the
+two estimates.
 
 ## 5. Sensitivity Graph
 

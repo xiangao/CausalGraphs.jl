@@ -10,8 +10,9 @@ Berkeley graduate admissions data. The full Quarto source is in
 
 ## Causal Question
 
-What would the admission rate be if applicant gender were set to female rather
-than male, under a front-door graph where department choice mediates the effect?
+Suppose department choice mediates the effect of gender on admission and we have the
+front-door graph. What admission rate would we get if we set gender to female? What if we
+set it to male?
 
 The data are the `UCBAdmissions` table distributed with R and mirrored by
 [RDatasets](https://vincentarelbundock.github.io/Rdatasets/doc/datasets/UCBAdmissions.html).
@@ -121,8 +122,8 @@ id_res = estimate_id(
  total_probability_a0 = r(id_res[:IDPlugin].total_probability_a0))
 ```
 
-The ID estimate answers the interventional question encoded by the front-door
-graph. It is not the same object as the raw admission-rate contrast.
+We can subtract the two rates to get the effect under this graph. We wouldn’t expect to get
+it by just subtracting the two observed admission rates.
 
 ## Sensitivity Graph
 
